@@ -1,6 +1,6 @@
 // Set only verified public company details. Null values never render fake links.
 export const siteConfig = {
-  name: "Mithcore",
+  name: "MITHCORE",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://mithcore-product-company.mithcus.chatgpt.site",
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
