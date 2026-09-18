@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary, homePath, privacyPath } from "@/content";
 import type { Locale } from "@/content/types";
 import { siteConfig } from "./site-config";
+import { brandAsset, brandIcons } from "./brand-assets";
 
 export function pageMetadata(locale: Locale, privacy = false): Metadata {
   const c = getDictionary(locale);
@@ -13,10 +14,10 @@ export function pageMetadata(locale: Locale, privacy = false): Metadata {
     title, description,
     applicationName: "MITHCORE",
     alternates: { canonical: path(locale), languages: { en: path("en"), tr: path("tr"), "x-default": path("en") } },
-    openGraph: { type: "website", title, description, siteName: "MITHCORE", url: path(locale), locale: locale === "en" ? "en_US" : "tr_TR", alternateLocale: locale === "en" ? "tr_TR" : "en_US", images: [{ url: locale === "en" ? "/brand/social-en.png" : "/brand/social-tr.png", width: 1200, height: 800, alt: c.meta.socialAlt }] },
-    twitter: { card: "summary_large_image", title, description, images: [locale === "en" ? "/brand/social-en.png" : "/brand/social-tr.png"] },
-    icons: { icon: [{ url: "/brand/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "32x32" }], apple: "/brand/apple-icon.png" },
-    manifest: "/manifest.webmanifest",
+    openGraph: { type: "website", title, description, siteName: "MITHCORE", url: path(locale), locale: locale === "en" ? "en_US" : "tr_TR", alternateLocale: locale === "en" ? "tr_TR" : "en_US", images: [{ url: brandAsset(locale === "en" ? "/brand/social-en.png" : "/brand/social-tr.png"), width: 1200, height: 800, alt: c.meta.socialAlt }] },
+    twitter: { card: "summary_large_image", title, description, images: [brandAsset(locale === "en" ? "/brand/social-en.png" : "/brand/social-tr.png")] },
+    icons: brandIcons,
+    manifest: brandAsset("/manifest.webmanifest"),
     robots: { index: true, follow: true },
   };
 }

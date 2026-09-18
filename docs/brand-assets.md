@@ -2,9 +2,11 @@
 
 ## Vector identity
 
-`public/brand/wordmark.svg` is the original uppercase MITHCORE wordmark. Its continuous strokes, squared proportions, controlled spacing, and softened corners echo the preserved hero sculpture. The header and footer use this wordmark without a separate symbol.
+`public/brand/wordmark.svg` is the original uppercase MITHCORE wordmark. Its optically spaced letter pairs, squared proportions, and small shared chamfer in the O and R echo the preserved hero sculpture. Spacing is adjusted per pair, rather than applying uniform tracking. The header and footer use this wordmark without a separate symbol.
 
-`public/brand/icon.svg` uses the wordmark’s M letterform for favicon and app-icon use. It replaces the former square-module symbol. PNG and ICO exports are rendered by `scripts/render-brand-assets.mjs`.
+`public/brand/symbol.svg` is a compact pair of joined frames with shared negative space. Its clipped corner matches the O/R detail; it is not a letter monogram. The SVG uses one foreground color and works in monochrome. `core-icon.svg` adds the dark application-icon background. The About diagram interprets the same geometry as three planar modules around a mint core, with localized Product / Design / Engineering labels.
+
+`favicon-16.png`, `favicon-32.png`, `core-192.png`, `core-512.png`, and `apple-touch-icon.png` are rendered from this one symbol by `scripts/render-brand-assets.mjs`. The root `favicon.ico` contains 16, 32, and 48 pixel variants. The old icon assets have been removed. `src/lib/brand-assets.ts` centralizes icon metadata and versioned URLs for both languages, error pages, the web manifest, wordmark, and social artwork. The version changes the browser cache key; the conventional root fallback also contains the current symbol.
 
 ## Preserved hero
 

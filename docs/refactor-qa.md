@@ -20,3 +20,13 @@ Preserved the near-black/mint palette, original hero sculpture, Arcveni interfac
 ## Remaining configuration
 
 No verified public contact address or social URLs have been supplied. The site continues to show its localized contact-availability message; no fabricated address or inactive action was added. Browser QA used the available in-app browser, rather than a full cross-browser device lab. Privacy copy and hosting access should be reviewed when launching publicly.
+
+
+## Focused refinement — 18 September 2026
+
+- Preserved the hero headline, sculpture, page composition, palette, type family, and section spacing. Updated the eyebrow to “PRODUCTS · DESIGN · ENGINEERING” and its natural Turkish equivalent.
+- Refined optical spacing and the O/R letterforms. Navbar, footer, and social cards share the exact SVG wordmark. A complementary two-frame symbol replaces the M monogram; the About Venn diagram is now a planar modular illustration.
+- Arcveni now shows Overview / Sales / Products / Inventory / Customers and a restrained inventory-review row. Supporting copy explicitly names sales, inventory, customers, and daily operations. The approved tagline, ERP category, coming-soon status, and sample-data disclosure remain.
+- Small labels are 13–14px, capability/supporting labels 15px, and most preview UI text 13px. No layout grid or hero typography changed.
+- Both locales checked at 375, 390, 768, 1024, and 1440px: no page overflow or clipped dashboard text. The mobile menu and disclosure still work. No browser console errors or warnings observed.
+- Inspected the 16px and 32px favicon exports at actual size. The browser asset inventory confirms requests for the new versioned SVG and ICO, rather than just their presence in metadata. The original icon files are removed and the root fallback is replaced. Native tab-chrome inspection is blocked by the host app, so a screenshot of the actual tab icon could not be obtained.

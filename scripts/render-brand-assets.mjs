@@ -24,7 +24,7 @@ for (const [locale, [first, second, descriptor]] of Object.entries(copy)) {
     style: { position: "absolute", right: -45, top: 48 } }),
   h("div", { style: { position: "absolute", right: 565, top: 0, bottom: 0, width: 100,
     background: "linear-gradient(to right, #101313, transparent)" } }),
-  h("img", { src: source("svg+xml", wordmark), width: 290, height: 38,
+  h("img", { src: source("svg+xml", wordmark), width: 290, height: 42,
     style: { position: "absolute", top: 68, left: 64 } }),
   h("div", { style: { position: "absolute", top: 308, left: 64, display: "flex",
     flexDirection: "column", fontSize: locale === "tr" ? 43 : 54,
@@ -37,15 +37,23 @@ for (const [locale, [first, second, descriptor]] of Object.entries(copy)) {
   await writeFile(file(`public/brand/social-${locale}.png`), Buffer.from(await image.arrayBuffer()));
 }
 
-const icon = await readFile(file("public/brand/icon.svg"));
-for (const [name, size] of [["apple-icon", 180], ["icon-192", 192], ["icon-512", 512]]) {
+const symbol = await readFile(file("public/brand/symbol.svg"), "utf8");
+const icon = Buffer.from(symbol.replace("<title>", '<rect width="64" height="64" rx="10" fill="#101313"/><title>'));
+await writeFile(file("public/brand/core-icon.svg"), icon);
+for (const [name, size] of [["favicon-16", 16], ["favicon-32", 32], ["apple-touch-icon", 180], ["core-192", 192], ["core-512", 512]]) {
   await sharp(icon).resize(size, size).png().toFile(fileURLToPath(file(`public/brand/${name}.png`)));
 }
-// ICO container containing a 32px PNG, supported by modern browsers.
-const png = await sharp(icon).resize(32, 32).png().toBuffer();
-const header = Buffer.alloc(22);
-header.writeUInt16LE(1, 2); header.writeUInt16LE(1, 4);
-header[6] = 32; header[7] = 32;
-header.writeUInt16LE(1, 10); header.writeUInt16LE(32, 12);
-header.writeUInt32LE(png.length, 14); header.writeUInt32LE(22, 18);
-await writeFile(file("public/favicon.ico"), Buffer.concat([header, png]));
+// A multi-resolution ICO also replaces the conventional, unversioned browser fallback.
+const sizes = [16, 32, 48];
+const images = await Promise.all(sizes.map(size => sharp(icon).resize(size, size).png().toBuffer()));
+const header = Buffer.alloc(6 + sizes.length * 16);
+header.writeUInt16LE(1, 2); header.writeUInt16LE(sizes.length, 4);
+let offset = header.length;
+sizes.forEach((size, index) => {
+  const entry = 6 + index * 16;
+  header[entry] = size; header[entry + 1] = size;
+  header.writeUInt16LE(1, entry + 4); header.writeUInt16LE(32, entry + 6);
+  header.writeUInt32LE(images[index].length, entry + 8); header.writeUInt32LE(offset, entry + 12);
+  offset += images[index].length;
+});
+await writeFile(file("public/favicon.ico"), Buffer.concat([header, ...images]));

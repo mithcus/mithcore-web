@@ -2,6 +2,7 @@ import type { Dictionary } from "@/content/types";
 import { siteConfig, socialLinks } from "@/lib/site-config";
 import { Arrow } from "./icons";
 import { SectionHeading } from "./section-heading";
+import { CoreDiagram } from "./core-diagram";
 
 export function FocusSection({ content: c }: { content: Dictionary["expertise"] }) {
   return <section className="focus-section section" id="expertise" aria-labelledby="focus-title">
@@ -32,10 +33,7 @@ export function ProcessSection({ content: c }: { content: Dictionary["process"] 
 
 export function AboutSection({ content: c }: { content: Dictionary["about"] }) {
   return <section className="section about-section shell" id="about" aria-labelledby="about-title">
-    <div className="about-visual" aria-hidden="true"><div className="discipline-diagram">
-      <div className="diagram-ring ring-one" /><div className="diagram-ring ring-two" /><div className="diagram-ring ring-three" />
-      {c.disciplines.map((item, index) => <span key={item} className={`diagram-label label-${index}`}>{item}</span>)}
-    </div></div>
+    <div className="about-visual" aria-hidden="true"><CoreDiagram labels={c.disciplines} /></div>
     <div className="about-copy">
       <p className="eyebrow">{c.label}</p><h2 id="about-title">{c.title}</h2>
       <p>{c.description}</p><ul>{c.principles.map(item => <li key={item}>{item}</li>)}</ul>

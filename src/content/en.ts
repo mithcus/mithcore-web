@@ -8,7 +8,7 @@ export const en: Dictionary = {
   },
   nav: { products: "Products", expertise: "Expertise", about: "About", contact: "Let’s talk", openMenu: "Open menu", closeMenu: "Close menu", label: "Main navigation", footerLabel: "Footer navigation", languageNames: { en: "English", tr: "Turkish" }, language: "Select language", home: "MITHCORE home", skip: "Skip to content" },
   hero: {
-    eyebrow: "INDEPENDENT PRODUCT ENGINEERING",
+    eyebrow: "PRODUCTS · DESIGN · ENGINEERING",
     lineOne: "Useful software.", lineTwo: "Thoughtfully built.",
     description: "We turn ideas into digital products. From consumer apps to business platforms, we bring product, design, and engineering together.",
     primary: "Explore our products", secondary: "Start a project",
@@ -36,7 +36,7 @@ export const en: Dictionary = {
   contact: { label: "LET’S MAKE SOMETHING USEFUL", lineOne: "A product in mind?", lineTwo: "Let’s build it.", description: "A new idea, a complex problem, or a product ready for its next chapter. It starts with a conversation.", email: "Start a conversation", unavailable: "Our public contact channel will be available here soon.", socials: "Find MITHCORE", subject: "Let’s talk about a product" },
   footer: { descriptor: "Consumer · B2B SaaS · Mobile", rights: "All rights reserved.", privacy: "Privacy", back: "Back to top" },
   mockup: {
-    label: "Arcveni business overview development preview with sample data", workspace: "My workspace", nav: ["Overview", "Sales", "Inventory", "Customers"], greeting: "A little clarity for your day.", overview: "Business overview", date: "September 2026", sales: "Total sales", expenses: "Expenses", cash: "Cash balance", chart: "Cash flow", ticks: ["80k", "40k", "0"], months: ["Apr", "May", "Jun", "Jul", "Aug", "Sep"], transactions: "Recent activity", columns: ["Transaction", "Amount", "Status"], rows: [
+    label: "Arcveni business overview development preview with sample data", workspace: "My workspace", nav: ["Overview", "Sales", "Products", "Inventory", "Customers"], greeting: "Everyday operations, at a glance.", overview: "Business overview", date: "September 2026", sales: "Total sales", expenses: "Expenses", cash: "Cash balance", chart: "Cash flow", ticks: ["80k", "40k", "0"], months: ["Apr", "May", "Jun", "Jul", "Aug", "Sep"], inventory: "Inventory", stockStatus: "Low-stock products to review", transactions: "Recent transactions", columns: ["Transaction", "Amount", "Status"], rows: [
       { name: "Invoice #1042", type: "Sales invoice", amount: "₺12,450", status: "Paid" },
       { name: "Office supplies", type: "Business expense", amount: "₺2,180", status: "Recorded" },
       { name: "Invoice #1041", type: "Sales invoice", amount: "₺8,750", status: "Pending" },

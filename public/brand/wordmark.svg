@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 30" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 207 30" fill="none">
   <title>MITHCORE</title>
-  <g stroke="#f1f3ee" stroke-width="3.4" stroke-linejoin="round">
-    <path d="M3 25V5l11 13L25 5v20"/>
-    <path d="M38 5v20M50 5h20M60 5v20M82 5v20M103 5v20M82 15h21"/>
-    <path d="M135 5h-12a8 8 0 0 0-8 8v4a8 8 0 0 0 8 8h12"/>
-    <rect x="147" y="5" width="21" height="20" rx="8"/>
-    <path d="M181 25V5h10a7 7 0 0 1 0 14h-10m10 0 9 6M212 5h18M212 5v20h18M212 15h15"/>
+  <g stroke="#f1f3ee" stroke-width="3.1" stroke-linejoin="round">
+    <path d="M3 26V4l12 14L27 4v22"/>
+    <path d="M36 4v22M44 4h20M54 4v22M71 4v22M91 4v22M71 15h20"/>
+    <path d="M119 4h-13a7 7 0 0 0-7 7v8a7 7 0 0 0 7 7h13"/>
+    <path d="M132 4h12l5 5v12a5 5 0 0 1-5 5h-12a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z"/>
+    <path d="M157 26V4h14l5 5v3a6 6 0 0 1-6 6h-13m12 0 9 8M185 4h19M185 4v22h19M185 15h16"/>
   </g>
 </svg>

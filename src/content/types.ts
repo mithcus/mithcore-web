@@ -11,7 +11,7 @@ export interface Dictionary {
   about: { label: string; title: string; description: string; principles: string[]; disciplines: string[] };
   contact: { label: string; lineOne: string; lineTwo: string; description: string; email: string; unavailable: string; socials: string; subject: string };
   footer: { descriptor: string; rights: string; privacy: string; back: string };
-  mockup: { label: string; workspace: string; nav: string[]; greeting: string; overview: string; date: string; sales: string; expenses: string; cash: string; chart: string; ticks: string[]; months: string[]; transactions: string; columns: string[]; rows: { name: string; type: string; amount: string; status: string }[]; totalSales: string; settings: string; sample: string };
+  mockup: { label: string; workspace: string; nav: string[]; greeting: string; overview: string; date: string; sales: string; expenses: string; cash: string; chart: string; ticks: string[]; months: string[]; inventory: string; stockStatus: string; transactions: string; columns: string[]; rows: { name: string; type: string; amount: string; status: string }[]; totalSales: string; settings: string; sample: string };
   privacy: { title: string; intro: string; blocks: { title: string; text: string }[] };
   notFound: { title: string; description: string; back: string };
 }

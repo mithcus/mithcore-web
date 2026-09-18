@@ -18,7 +18,7 @@ export const products: Product[] = [{
   releaseStatus: { en: "Coming soon", tr: "Yakında" },
   category: { en: "Business software / ERP", tr: "İş yönetimi / ERP" },
   tagline: { en: "Your business.\nA little simpler.", tr: "İşlerinizi yönetmenin\ndaha sade yolu." },
-  shortDescription: { en: "Your everyday operations, together in one clear workspace. Business management without the unnecessary complexity.", tr: "İşletmenizin günlük işlerini tek, anlaşılır bir çalışma alanında bir araya getirir. Gereksiz karmaşıklık olmadan." },
+  shortDescription: { en: "Sales, inventory, customers and everyday operations — in one clear workspace.", tr: "Satışlar, stoklar, müşteriler ve günlük işleriniz — tek, anlaşılır bir çalışma alanında." },
   visual: "arcveni", websiteUrl: null,
   detail: { en: "Arcveni is a business management application being developed by MITHCORE for small and growing businesses. The interface shown is a design concept with sample data, not a released product or a confirmed feature list.", tr: "Arcveni, küçük ve büyüyen işletmeler için MITHCORE tarafından geliştirilen bir iş yönetimi uygulamasıdır. Gösterilen arayüz örnek veriler içeren bir tasarım konseptidir; yayımlanmış bir ürün veya kesinleşmiş bir özellik listesi değildir." },
 }];

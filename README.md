@@ -38,7 +38,7 @@ Organization JSON-LD includes only supplied company facts and configured public 
 
 ## Visual system
 
-Graphite `#101313`, mint `#b6f2ca`, paper `#eaf0e9`; self-hosted Inter variable font with Latin and Latin Extended character sets. The original hero sculpture is preserved with 640, 960, and 1254 pixel WebP sources. The uppercase wordmark uses original SVG geometry, with its M letterform used for browser and app icons. Arcveni is the sole named product, clearly marked coming soon; its original HTML/CSS development preview has readable type and a dedicated mobile composition. One focus section describes consumer products, B2B SaaS, and mobile apps. No stock photography, customer claims, testimonials, or invented integrations are used.
+Graphite `#101313`, mint `#b6f2ca`, paper `#eaf0e9`; self-hosted Inter variable font with Latin and Latin Extended character sets. The original hero sculpture is preserved with 640, 960, and 1254 pixel WebP sources. The uppercase wordmark uses original SVG geometry, with a complementary joined-frame symbol for browser and app icons. The About graphic uses the same modular geometry. Arcveni is the sole named product, clearly marked coming soon; its original HTML/CSS development preview has readable type and a dedicated mobile composition. One focus section describes consumer products, B2B SaaS, and mobile apps. No stock photography, customer claims, testimonials, or invented integrations are used.
 
 Asset provenance and generation briefs are documented in `docs/brand-assets.md`. Font license: `public/fonts/OFL.txt`.
 

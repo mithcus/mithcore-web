@@ -3,9 +3,10 @@ import Link from "next/link";
 import { getDictionary } from "@/content";
 import { Arrow } from "@/components/icons";
 import { Brand } from "@/components/brand";
+import { brandAsset, brandIcons } from "@/lib/brand-assets";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "404 — MITHCORE", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "404 — MITHCORE", icons: brandIcons, manifest: brandAsset("/manifest.webmanifest"), robots: { index: false, follow: false } };
 export default function GlobalNotFound() {
   const en = getDictionary("en");
   const tr = getDictionary("tr");
