@@ -23,12 +23,12 @@ Copy `.env.example` to `.env.local` and supply verified public values before bui
 
 ```dotenv
 NEXT_PUBLIC_SITE_URL=https://your-confirmed-domain.example
-NEXT_PUBLIC_CONTACT_EMAIL=
+NEXT_PUBLIC_CONTACT_EMAIL=info@mithcore.com
 NEXT_PUBLIC_LINKEDIN_URL=
 NEXT_PUBLIC_GITHUB_URL=
 ```
 
-No contact information was supplied. Empty email and social values deliberately render no invented addresses or dead links. The contact section displays a short localized availability message. Setting an email enables the visible address and the mail CTA automatically. Setting social URLs enables those links. Rebuild after changes because these values are compiled into the static export.
+The owner-confirmed public email is `info@mithcore.com`. It is the configuration default for the visible address, localized mail CTA, and Organization metadata. The email can be overridden with `NEXT_PUBLIC_CONTACT_EMAIL`. Empty social values render no links. Rebuild after configuration changes because these values are compiled into the static export. The current assigned site origin remains the canonical domain until the owner supplies a replacement. The footer year is generated at build time; rebuild when the year changes.
 
 ## Localization and SEO
 
@@ -38,7 +38,7 @@ Organization JSON-LD includes only supplied company facts and configured public 
 
 ## Visual system
 
-Graphite `#101313`, mint `#b6f2ca`, paper `#eaf0e9`; self-hosted Inter variable font with Latin and Latin Extended character sets. The original hero sculpture is preserved with 640, 960, and 1254 pixel WebP sources. The uppercase wordmark uses original SVG geometry, with a complementary joined-frame symbol for browser and app icons. The About graphic uses the same modular geometry. Arcveni is the sole named product, clearly marked coming soon; its original HTML/CSS development preview has readable type and a dedicated mobile composition. One focus section describes consumer products, B2B SaaS, and mobile apps. No stock photography, customer claims, testimonials, or invented integrations are used.
+Graphite `#101313`, mint `#b6f2ca`, paper `#eaf0e9`; self-hosted Inter variable font with Latin and Latin Extended character sets. The original hero sculpture is preserved with 640, 960, and 1254 pixel WebP sources. The uppercase wordmark uses original SVG geometry, with its simple geometric M used for browser and app icons. The About schematic combines three architectural frames around a mint shared core, with EN/TR labels. Arcveni is presented inside a dark Mithcore frame while its application UI remains light. Its CSS-only 4px hover lift applies only to fine pointers with hover and no reduced-motion preference. Arcveni is the sole named product, clearly marked coming soon; its original HTML/CSS development preview has readable type and a dedicated mobile composition. One focus section describes consumer products, B2B SaaS, and mobile apps. No stock photography, customer claims, testimonials, or invented integrations are used.
 
 Asset provenance and generation briefs are documented in `docs/brand-assets.md`. Font license: `public/fonts/OFL.txt`.
 

@@ -15,7 +15,7 @@ export const en: Dictionary = {
     disciplines: ["Consumer", "B2B SaaS", "Mobile"],
     visualCaption: "Distinct disciplines. One shared core.",
   },
-  products: { label: "PRODUCTS", title: "Ideas we believe in.\nProducts we make our own.", description: "We build for our partners. And for the problems we see ourselves.", ownProduct: "MITHCORE PRODUCT", concept: "Development preview · Sample data", detail: "A closer look" },
+  products: { label: "PRODUCTS", title: "Ideas we believe in.\nProducts we make our own.", description: "We build for our partners — and for problems worth solving ourselves.", ownProduct: "MITHCORE PRODUCT", concept: "Development preview · Sample data", detail: "A closer look" },
   expertise: {
     label: "WHAT WE BUILD", title: "Three areas.\nOne product mindset.", description: "Product thinking, considered interfaces, and solid engineering — wherever the software lives.",
     areas: [
@@ -33,13 +33,13 @@ export const en: Dictionary = {
     { title: "Improve", description: "Learn from real use. Refine what matters." },
   ] },
   about: { label: "ABOUT MITHCORE", title: "Good software comes\nfrom thinking it through.", description: "MITHCORE is a software company working at the intersection of product, design, and engineering. We take ideas from the first question to a working product — building our own software and helping others build theirs.", principles: ["Purpose before features.", "Clarity before complexity.", "Quality in the details."], disciplines: ["Product", "Design", "Engineering"] },
-  contact: { label: "LET’S MAKE SOMETHING USEFUL", lineOne: "A product in mind?", lineTwo: "Let’s build it.", description: "A new idea, a complex problem, or a product ready for its next chapter. It starts with a conversation.", email: "Start a conversation", unavailable: "Our public contact channel will be available here soon.", socials: "Find MITHCORE", subject: "Let’s talk about a product" },
+  contact: { label: "LET’S MAKE SOMETHING USEFUL", lineOne: "A product in mind?", lineTwo: "Let’s build it.", description: "A new idea, a complex problem, or a product ready for its next chapter. It starts with a conversation.", email: "Start a conversation", socials: "Find MITHCORE", subject: "Let’s talk about a product" },
   footer: { descriptor: "Consumer · B2B SaaS · Mobile", rights: "All rights reserved.", privacy: "Privacy", back: "Back to top" },
   mockup: {
     label: "Arcveni business overview development preview with sample data", workspace: "My workspace", nav: ["Overview", "Sales", "Products", "Inventory", "Customers"], greeting: "Everyday operations, at a glance.", overview: "Business overview", date: "September 2026", sales: "Total sales", expenses: "Expenses", cash: "Cash balance", chart: "Cash flow", ticks: ["80k", "40k", "0"], months: ["Apr", "May", "Jun", "Jul", "Aug", "Sep"], inventory: "Inventory", stockStatus: "Low-stock products to review", transactions: "Recent transactions", columns: ["Transaction", "Amount", "Status"], rows: [
-      { name: "Invoice #1042", type: "Sales invoice", amount: "₺12,450", status: "Paid" },
-      { name: "Office supplies", type: "Business expense", amount: "₺2,180", status: "Recorded" },
-      { name: "Invoice #1041", type: "Sales invoice", amount: "₺8,750", status: "Pending" },
+      { name: "Invoice #1042", type: "Sales invoice", amount: 12450, status: "Paid" },
+      { name: "Office supplies", type: "Business expense", amount: 2180, status: "Recorded" },
+      { name: "Invoice #1041", type: "Sales invoice", amount: 8750, status: "Pending" },
     ], totalSales: "Income", settings: "Settings", sample: "SAMPLE WORKSPACE",
   },
   privacy: { title: "Privacy", intro: "A simple website, with a straightforward approach to privacy.", blocks: [

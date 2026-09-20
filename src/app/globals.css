@@ -105,26 +105,35 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
 
 /* Arcveni remains the single featured, owned product. */
 .products-list { display: grid; gap: 32px; }
-.product-card { display: grid; grid-template-columns: .76fr 1.4fr; background: var(--color-paper); color: #1d3228; border: 1px solid #d5dfd4; border-radius: 10px; }
+.product-card { display: grid; grid-template-columns: .76fr 1.4fr; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-line); border-radius: 10px; }
 .product-copy { padding: 40px 32px 36px 38px; display: flex; flex-direction: column; gap: 32px; }
 .product-top { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-.product-top .eyebrow { color: #4b6252; margin: 0; font-size: .8125rem; }
-.status-badge { display: inline-flex; padding: 5px 10px; border: 1px solid #a6bfaa; border-radius: 4px; color: #365b3f; background: #dfebdc; font-size: .8125rem; font-weight: 550; letter-spacing: .05em; text-transform: uppercase; }
+.product-top .eyebrow { color: var(--color-accent); margin: 0; font-size: var(--text-caption); }
+.status-badge { display: inline-flex; padding: 5px 10px; border: 1px solid var(--color-line); border-radius: 4px; color: var(--color-accent); background: var(--color-surface-raised); font-size: var(--text-caption); font-weight: 550; letter-spacing: .05em; text-transform: uppercase; }
 .product-name { font-size: clamp(2.75rem, 4vw, 3.6rem); letter-spacing: -.055em; line-height: 1.1; font-weight: 600; }
 .product-tagline { font-size: 1.5rem; line-height: 1.4; letter-spacing: -.035em; white-space: pre-line; margin-top: 21px; }
-.product-description { font-size: 1rem; color: var(--color-paper-muted); line-height: 1.75; margin-top: 18px; max-width: 340px; }
+.product-description { font-size: 1rem; color: var(--color-muted); line-height: 1.75; margin-top: 18px; max-width: 340px; }
 .product-bottom { margin-top: auto; }
-.product-category { font-size: var(--text-small); color: var(--color-paper-muted); }
+.product-category { font-size: var(--text-small); color: var(--color-muted); }
 .product-details { margin-top: 12px; }
-.product-details summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 0; min-height: 44px; width: fit-content; font-size: .9375rem; border-bottom: 1px solid #8ea492; }
+.product-details summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 0; min-height: 44px; width: fit-content; font-size: .9375rem; border-bottom: 1px solid var(--color-line); }
 .product-details summary::-webkit-details-marker { display: none; }
-.product-details summary > span { font-size: 23px; line-height: 1; }
-.product-details[open] summary > span { transform: rotate(45deg); }
-.product-details summary:hover { color: #164628; border-color: #164628; }
-.product-details p { padding-top: 16px; font-size: var(--text-small); line-height: 1.8; color: #425a49; }
-.product-card :focus-visible { outline-color: #285b39; }
+.product-details summary svg { width: 18px; height: 18px; flex-shrink: 0; }
+.product-details summary:is(:hover, :focus-visible) { color: var(--color-accent); border-color: var(--color-accent); }
+.product-details[open] summary svg { transform: rotate(90deg); }
+.product-details p { padding-top: 16px; font-size: var(--text-small); line-height: 1.8; color: var(--color-muted); }
+.product-card :focus-visible { outline-color: var(--color-accent); }
 .product-visual { min-width: 0; padding: 38px 26px 25px 0; align-self: center; }
-.mockup-caption { margin-top: 17px; font-size: var(--text-caption); line-height: 1.6; color: #4f6255; }
+.product-viewport { padding: 8px; background: var(--color-bg); border: 1px solid var(--color-line); border-radius: 12px; box-shadow: 0 18px 36px color-mix(in srgb, var(--color-bg) 55%, transparent); }
+.product-viewport > .arcveni-app { box-shadow: none; }
+.mockup-caption { margin-top: 17px; font-size: var(--text-caption); line-height: 1.6; color: var(--color-muted); }
+/* A small hover lift; no pointer tracking or perpetual motion. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .product-viewport { transition: transform .25s ease, border-color .25s ease; }
+  .product-visual:hover .product-viewport { transform: translateY(-4px); border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line)); }
+  .product-details summary svg { transition: transform .2s ease; }
+  .product-details:not([open]) summary:is(:hover, :focus-visible) svg { transform: translateX(3px); }
+}
 .text-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
 
@@ -149,13 +158,23 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
 .process-grid h3 { font-size: 1.25rem; letter-spacing: -.025em; }
 .process-grid p { margin-top: 12px; color: var(--color-muted); max-width: 235px; }
 .about-section { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 70px; border-top: 1px solid var(--color-line); }
-.about-visual { display: grid; place-items: center; min-width: 0; }
-.discipline-diagram { display: block; width: 350px; height: 328px; max-width: 100%; }
-.diagram-module { fill: #202d25; stroke: #64836e; stroke-width: 1; }
-.module-back { fill: #1b251f; }
-.module-right { fill: #25372c; }
-.diagram-core { fill: #b6f2ca; fill-opacity: .84; }
-.diagram-labels { fill: #dce7df; font-size: 15px; }
+.about-visual { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-width: 0; }
+.core-framework { position: relative; width: 400px; max-width: 100%; aspect-ratio: 400/360; }
+.core-framework svg { display: block; width: 100%; height: 100%; }
+.core-frame { stroke: color-mix(in srgb, var(--color-muted) 60%, var(--color-line)); stroke-width: 1; }
+.core-depth { fill: var(--color-bg); }
+.core-face { fill: var(--color-surface-raised); }
+.core-frame-back .core-face { fill: var(--color-surface); }
+.core-frame-right .core-face { fill: color-mix(in srgb, var(--color-surface-raised) 75%, var(--color-line)); }
+.core-guides { stroke: var(--color-line); stroke-width: 1; }
+.shared-core { fill: var(--color-accent); stroke: var(--color-accent); stroke-width: 1; }
+.shared-core-left { fill-opacity: .28; }
+.shared-core-right { fill-opacity: .16; }
+.shared-core-top { fill-opacity: .65; }
+.core-label { position: absolute; color: var(--color-muted); font-size: var(--text-caption); line-height: 1.5; }
+.core-label-product { top: 0; left: 56.25%; transform: translateX(-50%); }
+.core-label-design { top: 23%; left: 0; }
+.core-label-engineering { right: 8%; bottom: 0; }
 .about-copy h2 { font-size: clamp(1.875rem, 2.8vw, 2.625rem); }
 .about-copy > p:not(.eyebrow) { color: var(--color-muted); margin-top: 25px; max-width: 580px; }
 .about-copy ul { display: flex; flex-direction: column; gap: 10px; margin: 25px 0 0; padding: 0; list-style: none; }
@@ -169,7 +188,6 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
 .contact-detail > p { color: #355a41; }
 .button-dark { background: #173b26; color: #f1fff4; margin-top: 24px; }
 .button-dark:hover { background: #2a5539; }
-.contact-unavailable { border-top: 1px solid #75a783; padding-top: 18px; margin-top: 24px; font-size: var(--text-small); }
 .contact-email { display: block; margin-top: 12px; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .social-links { display: flex; gap: 24px; margin-top: 16px; }
 .social-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: var(--text-small); }
@@ -238,8 +256,6 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
   .capabilities > p { flex-basis: 205px; }
   .process-grid { gap: 22px; }
   .about-section { gap: 35px; }
-  .discipline-diagram { height: auto; aspect-ratio: 350/328; }
-  .diagram-labels { font-size: 16px; }
   .contact-inner { gap: 35px; }
   .footer-top > nav { max-width: 300px; justify-content: flex-end; }
 }
@@ -267,11 +283,12 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
   .section-intro { margin-top: 22px; max-width: 420px; }
   .product-copy { display: flex; flex-direction: column; gap: 29px; padding: 26px 22px 30px; }
   .product-top { flex-direction: column; align-items: flex-start; gap: 13px; }
-  .product-top .eyebrow { font-size: .8125rem; }
+  .product-top .eyebrow { font-size: var(--text-caption); }
   .product-tagline { font-size: 1.5rem; }
   .product-bottom { margin: 0; }
   .product-visual { padding: 0 14px 20px; }
-  .mockup-caption { font-size: .8125rem; margin-inline: 2px; }
+  .product-viewport { padding: 4px; }
+  .mockup-caption { font-size: var(--text-caption); margin-inline: 2px; }
   .focus-grid { grid-template-columns: 1fr; margin-top: 8px; }
   .focus-item, .focus-item:first-child, .focus-item:last-child { display: grid; grid-template-columns: 35px 1fr; column-gap: 18px; padding: 28px 0; border-right: 0; border-bottom: 1px solid #415247; }
   .focus-item:last-child { border-bottom: 0; }
@@ -286,7 +303,8 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
   .about-section { display: flex; flex-direction: column-reverse; gap: 38px; }
   .about-copy > p:not(.eyebrow) { margin-top: 23px; }
   .about-visual { width: 100%; }
-  .discipline-diagram { width: 330px; }
+  .core-framework { width: 350px; }
+  .core-label-design { top: 19%; }
   .contact-inner { display: block; padding-block: 58px; }
   .contact-detail { margin-top: 30px; max-width: 420px; }
   .contact-section h2 { font-size: clamp(2rem, 8.8vw, 3.25rem); }

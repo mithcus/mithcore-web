@@ -3,7 +3,8 @@ export const siteConfig = {
   name: "MITHCORE",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://mithcore-product-company.mithcus.chatgpt.site",
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
+    // Verified by the owner. Public configuration; never put credentials here.
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "info@mithcore.com",
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || null,
     github: process.env.NEXT_PUBLIC_GITHUB_URL || null,
   },

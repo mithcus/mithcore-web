@@ -1,12 +1,14 @@
 # MITHCORE brand assets
 
-## Vector identity
+## Final vector identity
 
-`public/brand/wordmark.svg` is the original uppercase MITHCORE wordmark. Its optically spaced letter pairs, squared proportions, and small shared chamfer in the O and R echo the preserved hero sculpture. Spacing is adjusted per pair, rather than applying uniform tracking. The header and footer use this wordmark without a separate symbol.
+`public/brand/mithcore-wordmark.svg` preserves the approved wordmark exactly: identical path geometry, optical spacing, rounded joins, 3.1-unit stroke, and 207 × 30 viewBox. It contains vector paths rather than font-dependent lettering. Navbar, footer, Organization metadata, and the existing social cards use this asset. The wordmark is already monochrome: changing its single foreground stroke color produces a dark or other single-color version without changing the geometry. Scale the viewBox proportionally for presentation use; keep the original proportions and spacing.
 
-`public/brand/symbol.svg` is a compact pair of joined frames with shared negative space. Its clipped corner matches the O/R detail; it is not a letter monogram. The SVG uses one foreground color and works in monochrome. `core-icon.svg` adds the dark application-icon background. The About diagram interprets the same geometry as three planar modules around a mint core, with localized Product / Design / Engineering labels.
+`public/brand/favicon.svg` uses only the wordmark's geometric M on the Mithcore dark background. It is flat, off-white, and deliberately bolder at small sizes. No modular symbol or micro-details remain in the favicon.
 
-`favicon-16.png`, `favicon-32.png`, `core-192.png`, `core-512.png`, and `apple-touch-icon.png` are rendered from this one symbol by `scripts/render-brand-assets.mjs`. The root `favicon.ico` contains 16, 32, and 48 pixel variants. The old icon assets have been removed. `src/lib/brand-assets.ts` centralizes icon metadata and versioned URLs for both languages, error pages, the web manifest, wordmark, and social artwork. The version changes the browser cache key; the conventional root fallback also contains the current symbol.
+`favicon-16.png`, `favicon-32.png`, `favicon-48.png`, `icon-192.png`, `icon.png` (512px), and `apple-touch-icon.png` (180px) are generated from this SVG by `scripts/render-brand-assets.mjs`. The root `favicon.ico` contains 16, 32, and 48px variants. `src/lib/brand-assets.ts` centralizes versioned icon URLs for both languages, the error page, and web manifest. Increment the revision whenever replacing icon artwork to avoid stale browser caches. The unversioned root fallback also contains the same M.
+
+`src/components/core-framework.tsx` is the About section's architectural schematic: three isometric frames, localized Product / Design / Engineering labels, and a small mint shared core. It uses the existing graphite/mint tokens and thin vector edges. The labels remain 14px HTML text as the vector scales on mobile. The surrounding copy conveys the same concept, so the graphic is hidden from assistive technology. The hero object and its responsive assets remain unchanged.
 
 ## Preserved hero
 

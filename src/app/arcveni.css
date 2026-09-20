@@ -81,6 +81,8 @@
   .app-chart { margin-top: 12px; padding: 15px 10px 12px; }
   .chart-heading { font-size: 14px; }
   .chart-plot { height: 126px; }
+  .bars { min-width: 0; }
+  .bar-column { width: calc(100% / 6); }
   .bar-pair { height: 100px; }
   .bar-pair i { width: 12px; }
   .app-table { margin-top: 20px; }
@@ -90,4 +92,7 @@
   .transaction > span:first-child { gap: 6px; }
   .transaction-icon { width: 22px; flex-shrink: 0; }
   .transaction small { display: none; }
+}
+@media (max-width: 359px) {
+  .chart-labels, .bar-column > span { font-size: 12px; }
 }

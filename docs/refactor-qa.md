@@ -1,5 +1,7 @@
 # Refactor verification — 17 September 2026
 
+Historical record. The final identity, verified contact address, and current QA results supersede the intermediate states below; see [final-refinement-qa.md](final-refinement-qa.md).
+
 ## Scope
 
 Preserved the near-black/mint palette, original hero sculpture, Arcveni interface, bilingual routes, and static Next.js architecture. Replaced the primary identity with the original uppercase SVG wordmark and derived M favicon. Consolidated the former portfolio concepts and expertise into one focus section. Arcveni remains the only named product and is marked coming soon.

@@ -7,7 +7,7 @@ import sharp from "sharp";
 // Reuse the exact vector identity and preserved sculpture in both locale cards.
 const root = new URL("../", import.meta.url);
 const file = (path) => new URL(path, root);
-const wordmark = await readFile(file("public/brand/wordmark.svg"));
+const wordmark = await readFile(file("public/brand/mithcore-wordmark.svg"));
 const hero = await sharp(await readFile(file("public/brand/core-sculpture.webp"))).png().toBuffer();
 const source = (type, buffer) => `data:image/${type};base64,${buffer.toString("base64")}`;
 const copy = {
@@ -37,10 +37,8 @@ for (const [locale, [first, second, descriptor]] of Object.entries(copy)) {
   await writeFile(file(`public/brand/social-${locale}.png`), Buffer.from(await image.arrayBuffer()));
 }
 
-const symbol = await readFile(file("public/brand/symbol.svg"), "utf8");
-const icon = Buffer.from(symbol.replace("<title>", '<rect width="64" height="64" rx="10" fill="#101313"/><title>'));
-await writeFile(file("public/brand/core-icon.svg"), icon);
-for (const [name, size] of [["favicon-16", 16], ["favicon-32", 32], ["apple-touch-icon", 180], ["core-192", 192], ["core-512", 512]]) {
+const icon = await readFile(file("public/brand/favicon.svg"));
+for (const [name, size] of [["favicon-16", 16], ["favicon-32", 32], ["favicon-48", 48], ["apple-touch-icon", 180], ["icon-192", 192], ["icon", 512]]) {
   await sharp(icon).resize(size, size).png().toFile(fileURLToPath(file(`public/brand/${name}.png`)));
 }
 // A multi-resolution ICO also replaces the conventional, unversioned browser fallback.

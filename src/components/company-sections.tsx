@@ -2,7 +2,7 @@ import type { Dictionary } from "@/content/types";
 import { siteConfig, socialLinks } from "@/lib/site-config";
 import { Arrow } from "./icons";
 import { SectionHeading } from "./section-heading";
-import { CoreDiagram } from "./core-diagram";
+import { CoreFramework } from "./core-framework";
 
 export function FocusSection({ content: c }: { content: Dictionary["expertise"] }) {
   return <section className="focus-section section" id="expertise" aria-labelledby="focus-title">
@@ -33,7 +33,7 @@ export function ProcessSection({ content: c }: { content: Dictionary["process"] 
 
 export function AboutSection({ content: c }: { content: Dictionary["about"] }) {
   return <section className="section about-section shell" id="about" aria-labelledby="about-title">
-    <div className="about-visual" aria-hidden="true"><CoreDiagram labels={c.disciplines} /></div>
+    <div className="about-visual" aria-hidden="true"><CoreFramework labels={c.disciplines} /></div>
     <div className="about-copy">
       <p className="eyebrow">{c.label}</p><h2 id="about-title">{c.title}</h2>
       <p>{c.description}</p><ul>{c.principles.map(item => <li key={item}>{item}</li>)}</ul>
@@ -48,10 +48,10 @@ export function ContactSection({ content: c }: { content: Dictionary["contact"] 
       <div><p className="eyebrow">{c.label}</p><h2 id="contact-title">{c.lineOne}<br /><span>{c.lineTwo}</span></h2></div>
       <div className="contact-detail">
         <p>{c.description}</p>
-        {email ? <>
+        {email && <>
           <a className="button button-dark" href={`mailto:${email}?subject=${encodeURIComponent(c.subject)}`}>{c.email}<Arrow diagonal /></a>
           <a className="contact-email" href={`mailto:${email}`}>{email}</a>
-        </> : <p className="contact-unavailable">{c.unavailable}</p>}
+        </>}
         {socialLinks.length > 0 && <nav className="social-links" aria-label={c.socials}>
           {socialLinks.map(link => <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}<Arrow diagonal /></a>)}
         </nav>}

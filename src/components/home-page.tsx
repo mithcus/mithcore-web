@@ -14,7 +14,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const organization = {
     "@context": "https://schema.org", "@type": "Organization",
     name: siteConfig.name, url: siteConfig.url,
-    logo: `${siteConfig.url}/brand/wordmark.svg`, description: c.meta.description,
+    logo: `${siteConfig.url}/brand/mithcore-wordmark.svg`, description: c.meta.description,
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
     ...(socialLinks.length ? { sameAs: socialLinks.map(link => link.url) } : {}),
   };

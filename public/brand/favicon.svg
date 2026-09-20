@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>MITHCORE</title>
+  <rect width="64" height="64" rx="10" fill="#101313"/>
+  <path d="M12 52V12l20 23 20-23v40" stroke="#f1f3ee" stroke-width="8" stroke-linejoin="round"/>
+</svg>
