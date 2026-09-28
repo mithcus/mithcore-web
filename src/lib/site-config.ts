@@ -4,7 +4,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://mithcore.com",
   contact: {
     // Verified by the owner. Public configuration; never put credentials here.
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "info@mithcore.com",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "hello@mithcore.com",
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || null,
     github: process.env.NEXT_PUBLIC_GITHUB_URL || null,
   },
