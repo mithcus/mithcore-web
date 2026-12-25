@@ -3,9 +3,10 @@ export type Localized<T> = Record<Locale, T>;
 
 export interface Dictionary {
   meta: { title: string; description: string; socialAlt: string };
-  nav: { products: string; expertise: string; about: string; contact: string; openMenu: string; closeMenu: string; label: string; footerLabel: string; languageNames: Record<Locale, string>; language: string; home: string; skip: string };
+  nav: { products: string; references: string; expertise: string; about: string; contact: string; openMenu: string; closeMenu: string; label: string; footerLabel: string; languageNames: Record<Locale, string>; language: string; home: string; skip: string };
   hero: { eyebrow: string; lineOne: string; lineTwo: string; description: string; primary: string; secondary: string; disciplines: string[]; visualCaption: string };
   products: { label: string; title: string; description: string; ownProduct: string; concept: string; detail: string };
+  reference: { category: string; description: string; previewAlt: string };
   expertise: { label: string; title: string; description: string; areas: { title: string; description: string }[]; capabilitiesLabel: string; capabilities: string[] };
   process: { label: string; title: string; steps: { title: string; description: string }[] };
   about: { label: string; title: string; description: string; principles: string[]; disciplines: [string, string, string] };

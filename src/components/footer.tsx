@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Dictionary, Locale } from "@/content/types";
-import { homePath, privacyPath } from "@/content";
+import { homePath, navigationIds, privacyPath } from "@/content";
 import { Arrow } from "./icons";
 import { Brand } from "./brand";
 import { LanguageSwitch } from "./language-switch";
@@ -12,7 +12,7 @@ export function Footer({ locale, content: c, privacy = false }: {
     <div className="footer-top">
       <div><Brand locale={locale} label={c.nav.home} /><p>{c.footer.descriptor}</p></div>
       <nav aria-label={c.nav.footerLabel}>
-        {(["products", "expertise", "about", "contact"] as const).map(id => (
+        {[...navigationIds, "contact" as const].map(id => (
           <a key={id} href={`${homePath(locale)}#${id}`}>{c.nav[id]}</a>
         ))}
       </nav>

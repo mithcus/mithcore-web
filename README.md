@@ -19,6 +19,7 @@ The local preview is at `http://127.0.0.1:3000`. `npm run build` exports the pro
 
 - `src/content/en.ts` and `src/content/tr.ts`: all page copy, navigation, accessibility labels, preview UI, and privacy text. Both implement the same typed dictionary.
 - `src/content/products.ts`: owned products. Arcveni is marked coming soon; its preview uses illustrative data. Add another record with a visual and localized copy to add a product.
+- `#references` features Deniz Bebe separately from owned products. The Turkish and English previews in `public/references/` are 1280 × 800 WebP screenshots of [denizbebe.com/tr](https://www.denizbebe.com/tr) and [denizbebe.com/en](https://www.denizbebe.com/en). Each links to the corresponding live page.
 - `src/lib/site-config.ts`: company name, site origin, and contact/social configuration. The default origin is the approved production URL, `https://mithcore.com`.
 - `src/app/globals.css`: shared colors, typography, spacing, surfaces, and responsive composition. `src/app/arcveni.css` isolates the product preview.
 - `src/components/brand.tsx`, `language-switch.tsx`, and `section-heading.tsx`: shared interface primitives. The home page composes dedicated hero, product, focus, process, about, and contact sections.

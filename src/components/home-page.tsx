@@ -7,7 +7,7 @@ import { Footer } from "./footer";
 import { Hero } from "./hero";
 import { ProductCard } from "./product-card";
 import { SectionHeading } from "./section-heading";
-import { FocusSection, ProcessSection, AboutSection, ContactSection } from "./company-sections";
+import { ReferencesSection, FocusSection, ProcessSection, AboutSection, ContactSection } from "./company-sections";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const c = getDictionary(locale);
@@ -26,6 +26,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <SectionHeading id="products-title" label={c.products.label} title={c.products.title} description={c.products.description} />
         <div className="products-list">{products.map(product => <ProductCard key={product.slug} product={product} locale={locale} content={c} />)}</div>
       </section>
+      <ReferencesSection locale={locale} label={c.nav.references} content={c.reference} />
       <FocusSection content={c.expertise} />
       <ProcessSection content={c.process} />
       <AboutSection content={c.about} />

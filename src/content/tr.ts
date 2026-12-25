@@ -2,9 +2,14 @@ import type { Dictionary } from "./types";
 
 export const tr: Dictionary = {
   meta: { title: "MITHCORE — Dijital Ürünler ve Yazılım", description: "MITHCORE; tüketici uygulamaları, B2B SaaS, mobil uygulamalar ve kendi dijital ürünlerini tasarlar ve geliştirir. Yakında kullanıma sunulacak Arcveni ile tanışın.", socialAlt: "MITHCORE — Fayda sağlayan yazılım. Her adımında özen. Tüketici ürünleri, B2B SaaS, Mobil." },
-  nav: { products: "Ürünler", expertise: "Uzmanlık", about: "Hakkımızda", contact: "Konuşalım", openMenu: "Menüyü aç", closeMenu: "Menüyü kapat", label: "Ana gezinme", footerLabel: "Alt menü", languageNames: { en: "İngilizce", tr: "Türkçe" }, language: "Dil seçimi", home: "MITHCORE ana sayfa", skip: "İçeriğe geç" },
+  nav: { products: "Ürünler", references: "Referanslar", expertise: "Uzmanlık", about: "Hakkımızda", contact: "Konuşalım", openMenu: "Menüyü aç", closeMenu: "Menüyü kapat", label: "Ana gezinme", footerLabel: "Alt menü", languageNames: { en: "İngilizce", tr: "Türkçe" }, language: "Dil seçimi", home: "MITHCORE ana sayfa", skip: "İçeriğe geç" },
   hero: { eyebrow: "ÜRÜN · TASARIM · MÜHENDİSLİK", lineOne: "Fayda sağlayan yazılım.", lineTwo: "Her adımında özen.", description: "Fikirleri dijital ürünlere dönüştürüyoruz. Tüketici uygulamalarından iş platformlarına; ürün, tasarım ve mühendisliği bir araya getiriyoruz.", primary: "Ürünlerimizi keşfedin", secondary: "Projenizi konuşalım", disciplines: ["Tüketici ürünleri", "B2B SaaS", "Mobil"], visualCaption: "Farklı disiplinler. Ortak bir öz." },
   products: { label: "ÜRÜNLER", title: "İnandığımız fikirler.\nGeliştirdiğimiz ürünler.", description: "İş ortaklarımızın ihtiyaçlarına çözüm üretiyor, değerli bulduğumuz fikirleri kendi ürünlerimize dönüştürüyoruz.", ownProduct: "MITHCORE ÜRÜNÜ", concept: "Geliştirme önizlemesi · Örnek veriler", detail: "Yakından inceleyin" },
+  reference: {
+    category: "B2B e-ticaret",
+    description: "Deniz Bebe, bebek ve çocuk giyimi satan mağazalar için bir toptan alışveriş platformudur. Onaylı bayiler paket içeriklerini inceleyebilir, toptan fiyatları görebilir ve site üzerinden sipariş verebilir.",
+    previewAlt: "Deniz Bebe ana sayfasında yeni sezon koleksiyonu ve ürün kategorileri",
+  },
   expertise: { label: "ODAK ALANLARIMIZ", title: "Üç odak alanı.\nAynı ürün anlayışı.", description: "Her platformda ürün odaklı düşünce, özenli arayüzler ve sağlam mühendislik.", areas: [
     { title: "Tüketici ürünleri", description: "Günlük hayattaki ihtiyaçlara çözüm sunan, kullanımı kolay dijital ürünler." },
     { title: "B2B SaaS", description: "Karmaşık iş akışlarını sadeleştiren, ihtiyaca odaklı iş yazılımları." },
@@ -27,7 +32,7 @@ export const tr: Dictionary = {
   privacy: { title: "Gizlilik", intro: "Sade bir web sitesi, açık bir gizlilik yaklaşımı.", blocks: [
     { title: "Web sitesi verileri", text: "Bu web sitesinde analiz araçları, reklam takipçileri veya iletişim formu bulunmaz. Site, uygulama çerezi kullanmaz ve tarayıcınızda kişisel bilgi saklamaz. Yazı tipleri ve görseller siteyle birlikte sunulur." },
     { title: "Barındırma", text: "Barındırma sağlayıcısı, siteyi sunmak ve güvenliğini sağlamak için IP adresi ve tarayıcı bilgisi gibi teknik istek verilerini işleyebilir. Özel önizleme erişimi, barındırma sağlayıcısının yönettiği bir oturum açma işlemi gerektirebilir." },
-    { title: "İletişim ve dış bağlantılar", text: "MITHCORE ile e-posta yoluyla iletişime geçtiğinizde, iletiniz e-posta hizmetiniz tarafından işlenir. Etkin sosyal medya bağlantıları, kendi gizlilik politikaları olan dış hizmetlere yönlendirir." },
+    { title: "İletişim ve dış bağlantılar", text: "MITHCORE ile e-posta yoluyla iletişime geçtiğinizde, iletiniz e-posta hizmetiniz tarafından işlenir. Referans ve sosyal medya bağlantıları sizi kendi gizlilik politikaları olan sitelere yönlendirir." },
   ] },
   notFound: { title: "Bu sayfa burada değil.", description: "Sizi yeniden doğru yere götürelim.", back: "MITHCORE’a dön" },
 };

@@ -1,8 +1,31 @@
-import type { Dictionary } from "@/content/types";
+import Image from "next/image";
+import type { Dictionary, Locale } from "@/content/types";
 import { siteConfig, socialLinks } from "@/lib/site-config";
 import { Arrow } from "./icons";
 import { SectionHeading } from "./section-heading";
 import { CoreFramework } from "./core-framework";
+
+export function ReferencesSection({ locale, label, content: c }: {
+  locale: Locale; label: string; content: Dictionary["reference"];
+}) {
+  return <section className="section references-section shell" id="references" aria-labelledby="references-title">
+    <a className="reference-project" href={`https://www.denizbebe.com/${locale}`}
+      target="_blank" rel="noopener noreferrer" aria-labelledby="reference-name reference-domain">
+      <div className="reference-copy">
+        <div className="reference-meta eyebrow">
+          <h2 id="references-title">{label}</h2>
+          <span>{c.category}</span>
+        </div>
+        <h3 id="reference-name">Deniz Bebe</h3>
+        <p>{c.description}</p>
+        <span className="text-link" id="reference-domain">denizbebe.com<Arrow diagonal /></span>
+      </div>
+      <div className="reference-preview">
+        <Image src={`/references/deniz-bebe-${locale}.webp`} alt={c.previewAlt} width={1280} height={800} />
+      </div>
+    </a>
+  </section>;
+}
 
 export function FocusSection({ content: c }: { content: Dictionary["expertise"] }) {
   return <section className="focus-section section" id="expertise" aria-labelledby="focus-title">

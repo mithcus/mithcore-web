@@ -6,7 +6,7 @@ export const en: Dictionary = {
     description: "MITHCORE designs and builds useful software: consumer products, B2B SaaS, mobile applications, and our own digital products. Meet Arcveni, coming soon.",
     socialAlt: "MITHCORE — Useful software. Thoughtfully built. Consumer, B2B SaaS, Mobile.",
   },
-  nav: { products: "Products", expertise: "Expertise", about: "About", contact: "Let’s talk", openMenu: "Open menu", closeMenu: "Close menu", label: "Main navigation", footerLabel: "Footer navigation", languageNames: { en: "English", tr: "Turkish" }, language: "Select language", home: "MITHCORE home", skip: "Skip to content" },
+  nav: { products: "Products", references: "Selected work", expertise: "Expertise", about: "About", contact: "Let’s talk", openMenu: "Open menu", closeMenu: "Close menu", label: "Main navigation", footerLabel: "Footer navigation", languageNames: { en: "English", tr: "Turkish" }, language: "Select language", home: "MITHCORE home", skip: "Skip to content" },
   hero: {
     eyebrow: "PRODUCTS · DESIGN · ENGINEERING",
     lineOne: "Useful software.", lineTwo: "Thoughtfully built.",
@@ -16,6 +16,11 @@ export const en: Dictionary = {
     visualCaption: "Distinct disciplines. One shared core.",
   },
   products: { label: "PRODUCTS", title: "Ideas we believe in.\nProducts we make our own.", description: "We build for our partners — and for problems worth solving ourselves.", ownProduct: "MITHCORE PRODUCT", concept: "Development preview · Sample data", detail: "A closer look" },
+  reference: {
+    category: "B2B e-commerce",
+    description: "Deniz Bebe is a wholesale platform for stores that sell baby and children’s clothing. Approved buyers can check what each pack contains, see wholesale prices and place orders online.",
+    previewAlt: "The Deniz Bebe homepage showing the new season collection and product categories",
+  },
   expertise: {
     label: "WHAT WE BUILD", title: "Three areas.\nOne product mindset.", description: "Product thinking, considered interfaces, and solid engineering — wherever the software lives.",
     areas: [
@@ -45,7 +50,7 @@ export const en: Dictionary = {
   privacy: { title: "Privacy", intro: "A simple website, with a straightforward approach to privacy.", blocks: [
     { title: "Website data", text: "This website does not include analytics, advertising trackers, or a contact form. It does not set application cookies or store personal information in your browser. Fonts and visual assets are served with the website." },
     { title: "Hosting", text: "The hosting provider may process technical request information, such as IP addresses and browser details, to serve and secure the website. A private preview may also require authentication managed by the hosting provider." },
-    { title: "Contact and external links", text: "If you choose to contact MITHCORE by email, your email service processes the message. Any enabled social links lead to external services with their own privacy policies." },
+    { title: "Contact and external links", text: "If you choose to contact MITHCORE by email, your email service processes the message. Links to featured projects and social media lead to sites with their own privacy policies." },
   ] },
   notFound: { title: "This page isn’t here.", description: "Let’s get you back to something useful.", back: "Back to MITHCORE" },
 };

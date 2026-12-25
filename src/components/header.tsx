@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary, Locale } from "@/content/types";
-import { homePath } from "@/content";
+import { homePath, navigationIds } from "@/content";
 import { Arrow } from "./icons";
 import { Brand } from "./brand";
 import { LanguageSwitch } from "./language-switch";
-
-const navigationIds = ["products", "expertise", "about"] as const;
 
 export function Header({ locale, content, privacy = false }: {
   locale: Locale; content: Dictionary["nav"]; privacy?: boolean;
