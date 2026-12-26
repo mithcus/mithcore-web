@@ -51,7 +51,7 @@ export function FocusSection({ content: c }: { content: Dictionary["expertise"] 
 }
 
 export function ProcessSection({ content: c }: { content: Dictionary["process"] }) {
-  return <section className="section process-section shell" aria-labelledby="process-title">
+  return <section className="section process-section shell" id="process" aria-labelledby="process-title">
     <SectionHeading id="process-title" label={c.label} title={c.title} />
     <ol className="process-grid">
       {c.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.description}</p></li>)}

@@ -8,7 +8,7 @@ export function Hero({ content: c }: { content: Dictionary["hero"] }) {
       <h1 id="hero-title">{c.lineOne}<br /><span>{c.lineTwo}</span></h1>
       <p className="hero-description">{c.description}</p>
       <div className="hero-actions">
-        <a className="button button-primary" href="#references">{c.primary}<Arrow /></a>
+        <a className="button button-primary" href="#products">{c.primary}<Arrow /></a>
         <a className="text-link" href="#contact">{c.secondary}<Arrow diagonal /></a>
       </div>
     </div>

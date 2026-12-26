@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./arcveni.css";
 
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
@@ -112,7 +111,7 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
 .references-section, .products-section { border-top: 1px solid var(--color-line); }
 .products-list { display: grid; gap: var(--section-space); }
 .project { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
-.reference-project { position: relative; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.reference-project { position: relative; }
 /* Make the preview clickable with one tab stop, keeping the description selectable. */
 .reference-project .text-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .reference-project .project-copy p { position: relative; z-index: 2; }
@@ -126,12 +125,12 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
 .project-copy p { margin-top: 20px; color: var(--color-muted); line-height: 1.75; text-wrap: pretty; }
 .project-copy .text-link { color: var(--color-accent); margin-top: 18px; font-size: 1rem; }
 .project-visual { --inset: clamp(18px, 2.5vw, 36px); padding: var(--inset); background: linear-gradient(145deg, #29362f, #161e1a); border: 1px solid #3b4a40; border-radius: 16px; }
-.reference-preview { grid-column: 1; grid-row: 1; background: linear-gradient(145deg, #2b3c38, #171f1d); }
-.reference-preview picture { display: block; }
-.reference-preview img, .product-visual > img { display: block; width: 100%; border-radius: 8px; }
-.reference-preview img, .product-visual > .arcveni-app { box-shadow: 0 10px 24px #030f0b42; }
+.project-visual picture { display: block; }
+.project-visual img { display: block; width: 100%; border-radius: 8px; box-shadow: 0 10px 24px #030f0b42; }
+.reference-preview { background: linear-gradient(145deg, #2b3c38, #171f1d); }
 .reference-project:has(a:is(:hover, :focus-visible)) .reference-preview { border-color: #78a386; }
-.product-card .project-copy { align-self: start; padding-top: clamp(60px, 7.5vw, 108px); }
+/* Keep the disclosure control in place when its text expands. */
+.product-card .project-copy { align-self: start; padding-top: max(0px, 45% - 8rem); }
 .product-heading { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; }
 .status-badge { display: inline-flex; padding: 3px 10px; border: 1px solid #405549; border-radius: 5px; color: var(--color-accent); background: var(--color-surface-raised); font-size: var(--text-caption); font-weight: 500; }
 .product-details summary { width: fit-content; list-style: none; }
@@ -140,12 +139,10 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
 .product-details[open] summary svg { transform: rotate(-90deg); }
 .product-details:not([open]) summary span:nth-child(2), .product-details[open] summary span:first-child { display: none; }
 .product-details p { margin-top: 8px; font-size: var(--text-small); }
-.product-visual { padding-bottom: calc(var(--inset) * .6); }
-.mockup-caption { margin-top: 14px; color: #c3d0c8; font-size: var(--text-caption); line-height: 1.5; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .reference-preview { transition: border-color .2s; }
-  .reference-preview picture, .product-visual > .arcveni-app { transition: transform .25s ease; }
-  .reference-project:has(a:hover) picture, .product-visual:hover > .arcveni-app { transform: translateY(-4px); }
+  .reference-preview picture { transition: transform .25s ease; }
+  .reference-project:has(a:hover) picture { transform: translateY(-4px); }
 }
 
 /* Expertise and process */
@@ -233,7 +230,7 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
 @media (max-width: 1200px) {
   .header-inner { gap: 26px; }
   .brand { width: 186px; }
-  .desktop-nav { gap: 24px; }
+  .desktop-nav { gap: 18px; }
   .header-actions { gap: 20px; }
   .project { gap: 40px; }
   .project-meta { gap: 8px; letter-spacing: .04em; }
@@ -252,7 +249,6 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
   .hero-actions .button { padding-inline: 16px; gap: 14px; }
   .hero-art { width: 110%; justify-self: end; }
   .project { gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
-  .reference-project { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
   .project-visual { --inset: 16px; }
   .focus-item { padding-inline: 22px; }
   .focus-item h3 { font-size: 1.375rem; }
@@ -267,7 +263,6 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
   .project { grid-template-columns: minmax(0, 1fr); }
   .project-copy { max-width: 560px; }
   .product-card .project-copy { padding-top: 0; }
-  .reference-preview { grid-column: auto; grid-row: auto; }
 }
 @media (max-width: 700px) {
   :root { --header-height: 68px; --section-space: 48px; }
@@ -290,7 +285,6 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
   .project-copy p { margin-top: 14px; }
   .project-copy .text-link { margin-top: 12px; }
   .project-visual { --inset: 12px; border-radius: 12px; }
-  .mockup-caption { margin: 12px 0 4px; }
   .focus-grid { grid-template-columns: 1fr; }
   .focus-item, .focus-item:first-child, .focus-item:last-child { display: grid; grid-template-columns: 28px 1fr; column-gap: 16px; padding: 22px 0; border-right: 0; border-top: 1px solid #415247; }
   .focus-item svg { width: 26px; height: 26px; margin: 2px 0 0; grid-row: span 2; }

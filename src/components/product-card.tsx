@@ -2,10 +2,9 @@ import Image from "next/image";
 import type { Product } from "@/content/products";
 import type { Dictionary, Locale } from "@/content/types";
 import { Arrow } from "./icons";
-import { ArcveniPreview } from "./arcveni-preview";
 
-export function ProductCard({ product, locale, content }: { product: Product; locale: Locale; content: Dictionary }) {
-  const c = content.products;
+export function ProductCard({ product, locale, content: c }: { product: Product; locale: Locale; content: Dictionary["products"] }) {
+  const { desktop, mobile, alt } = product.visual;
   return <article className="project product-card" id={product.slug}>
     <div className="project-copy">
       <div className="project-meta">
@@ -25,10 +24,11 @@ export function ProductCard({ product, locale, content }: { product: Product; lo
       </details>
       {product.websiteUrl && <a href={product.websiteUrl} className="text-link">{product.name}<Arrow diagonal /></a>}
     </div>
-    <figure className="project-visual product-visual">
-      {product.visual === "arcveni" ? <ArcveniPreview locale={locale} content={content.mockup} />
-        : <Image src={product.visual.src} alt={product.visual.alt[locale]} width={800} height={600} />}
-      <figcaption className="mockup-caption">{c.concept}</figcaption>
-    </figure>
+    <div className="project-visual product-visual">
+      <picture>
+        {mobile && <source media="(max-width: 540px)" srcSet={mobile.src[locale]} width={mobile.width} height={mobile.height} />}
+        <Image src={desktop.src[locale]} alt={alt[locale]} width={desktop.width} height={desktop.height} />
+      </picture>
+    </div>
   </article>;
 }

@@ -26,6 +26,6 @@ Run `node scripts/render-brand-assets.mjs` to rebuild these cards and icon expor
 
 ## Product preview and typography
 
-Arcveni’s mockup is the existing original HTML/CSS/SVG development preview. Its sample figures are illustrative UI data, not business results. Arcveni is the only named product on the site. Consumer products, B2B SaaS, and mobile apps are focus areas, with no fabricated portfolio products.
+Arcveni uses artwork from the `arcveni-web` project at `63def86`. The English and Turkish desktop images in `public/products/` are WebP exports of `public/share-en.png` and `public/share-tr.png` at 1200 × 630. The portrait images use the same project’s mobile hero, including its logo, status, headline, bundle and barcode. Capture each language at 390 × 500 CSS pixels with a device scale factor of 2 and hide the navigation, platform line, intro, buttons and subsequent sections. Encode all four images with WebP quality 92 and smart subsampling. A picture source selects the 780 × 1000 portrait at widths up to 540 CSS pixels.
 
 The site uses self-hosted Inter, licensed under the SIL Open Font License included in `public/fonts/OFL.txt`. Brand-card body copy uses the bundled Next.js image renderer font; the wordmark itself is always the same original vector.

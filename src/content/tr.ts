@@ -2,16 +2,16 @@ import type { Dictionary } from "./types";
 
 export const tr: Dictionary = {
   meta: { title: "MITHCORE — Dijital Ürünler ve Yazılım", description: "MITHCORE; tüketici uygulamaları, B2B SaaS, mobil uygulamalar ve kendi dijital ürünlerini tasarlar ve geliştirir. Yakında kullanıma sunulacak Arcveni ile tanışın.", socialAlt: "MITHCORE — Fayda sağlayan yazılım. Her adımında özen. Tüketici ürünleri, B2B SaaS, Mobil." },
-  nav: { products: "Ürünler", references: "Referanslar", expertise: "Uzmanlık", about: "Hakkımızda", contact: "Konuşalım", openMenu: "Menüyü aç", closeMenu: "Menüyü kapat", label: "Ana gezinme", footerLabel: "Alt menü", languageNames: { en: "İngilizce", tr: "Türkçe" }, language: "Dil seçimi", home: "MITHCORE ana sayfa", skip: "İçeriğe geç" },
+  nav: { products: "Ürünler", references: "Referanslar", expertise: "Uzmanlık", process: "Süreç", about: "Hakkımızda", contact: "Konuşalım", openMenu: "Menüyü aç", closeMenu: "Menüyü kapat", label: "Ana gezinme", footerLabel: "Alt menü", languageNames: { en: "İngilizce", tr: "Türkçe" }, language: "Dil seçimi", home: "MITHCORE ana sayfa", skip: "İçeriğe geç" },
   hero: {
     eyebrow: "ÜRÜN · TASARIM · MÜHENDİSLİK",
     lineOne: "Fayda sağlayan yazılım.", lineTwo: "Her adımında özen.",
     description: "İşletmeler ve bireyler için web ve mobil uygulamalar tasarlıyor, geliştiriyor ve yayına alıyoruz.",
-    primary: "Projeleri görün", secondary: "Bize ulaşın",
+    primary: "Ürünlerimiz", secondary: "Bize ulaşın",
   },
   products: {
-    label: "Ürünlerimiz", ownProduct: "MITHCORE ürünü", concept: "Geliştirme önizlemesi · Örnek veriler",
-    detail: "Ayrıntıları göster", collapse: "Ayrıntıları gizle",
+    label: "Ürünlerimiz", ownProduct: "MITHCORE ürünü",
+    detail: "Nasıl çalışır?", collapse: "Ayrıntıları gizle",
   },
   reference: {
     category: "B2B e-ticaret",
@@ -43,11 +43,6 @@ export const tr: Dictionary = {
     socials: "MITHCORE’u takip edin", subject: "Bir ürün fikrini konuşalım",
   },
   footer: { descriptor: "Tüketici ürünleri · B2B SaaS · Mobil", rights: "Tüm hakları saklıdır.", privacy: "Gizlilik", back: "Başa dön" },
-  mockup: { label: "Örnek verilerle Arcveni işletme özeti geliştirme önizlemesi", workspace: "Çalışma alanım", nav: ["Genel bakış", "Satışlar", "Ürünler", "Stok", "Müşteriler"], greeting: "Günlük işlerinize genel bakış.", overview: "İşletme özeti", date: "Eylül 2026", sales: "Toplam satış", expenses: "Giderler", cash: "Nakit bakiyesi", chart: "Nakit akışı", ticks: ["80 bin", "40 bin", "0"], months: ["Nis", "May", "Haz", "Tem", "Ağu", "Eyl"], inventory: "Stok durumu", stockStatus: "Azalan ürünleri gözden geçirin", transactions: "Son işlemler", columns: ["İşlem", "Tutar", "Durum"], rows: [
-    { name: "Fatura #1042", type: "Satış faturası", amount: 12450, status: "Ödendi" },
-    { name: "Ofis malzemeleri", type: "İşletme gideri", amount: 2180, status: "Kaydedildi" },
-    { name: "Fatura #1041", type: "Satış faturası", amount: 8750, status: "Bekliyor" },
-  ], totalSales: "Gelir", settings: "Ayarlar", sample: "ÖRNEK ÇALIŞMA ALANI" },
   privacy: { title: "Gizlilik", intro: "Sade bir web sitesi, açık bir gizlilik yaklaşımı.", blocks: [
     { title: "Web sitesi verileri", text: "Bu web sitesinde analiz araçları, reklam takipçileri veya iletişim formu bulunmaz. Site, uygulama çerezi kullanmaz ve tarayıcınızda kişisel bilgi saklamaz. Yazı tipleri ve görseller siteyle birlikte sunulur." },
     { title: "Barındırma", text: "Barındırma sağlayıcısı, siteyi sunmak ve güvenliğini sağlamak için IP adresi ve tarayıcı bilgisi gibi teknik istek verilerini işleyebilir. Özel önizleme erişimi, barındırma sağlayıcısının yönettiği bir oturum açma işlemi gerektirebilir." },

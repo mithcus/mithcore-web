@@ -21,14 +21,14 @@ export function HomePage({ locale }: { locale: Locale }) {
     <Header locale={locale} content={c.nav} />
     <main id="main" tabIndex={-1}>
       <Hero content={c.hero} />
-      <ReferencesSection locale={locale} label={c.nav.references} content={c.reference} />
       <section className="section products-section shell" id="products" aria-labelledby="products-title">
         <h2 className="sr-only" id="products-title">{c.products.label}</h2>
-        <div className="products-list">{products.map(product => <ProductCard key={product.slug} product={product} locale={locale} content={c} />)}</div>
+        <div className="products-list">{products.map(product => <ProductCard key={product.slug} product={product} locale={locale} content={c.products} />)}</div>
       </section>
       <FocusSection content={c.expertise} />
       <ProcessSection content={c.process} />
       <AboutSection content={c.about} />
+      <ReferencesSection locale={locale} label={c.nav.references} content={c.reference} />
       <ContactSection content={c.contact} />
     </main>
     <Footer locale={locale} content={c} />

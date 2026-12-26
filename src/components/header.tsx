@@ -20,17 +20,26 @@ export function Header({ locale, content, privacy = false }: {
     const sections = allNavigationIds.map(id => document.getElementById(id)).reverse();
     // Track section starts, including when the product disclosure changes the layout.
     function syncSection() {
-      const marker = Math.max(120, Math.min(window.innerHeight * 0.35, 280));
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (atEnd) {
+        // On tall screens multiple links can land at the same scroll position.
+        const target = sections.find(el => el && window.location.hash === `#${el.id}`);
+        const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        setCurrent(target && target.getBoundingClientRect().top >= inset - 2 ? target.id : "contact");
+        return;
+      }
+      const marker = Math.max(120, Math.min(window.innerHeight * 0.35, 280));
       const section = sections.find(el => el && el.getBoundingClientRect().top <= marker);
-      setCurrent(atEnd ? "contact" : section?.id ?? "");
+      setCurrent(section?.id ?? "");
     }
     const observer = new ResizeObserver(syncSection);
     observer.observe(document.body);
+    window.addEventListener("hashchange", syncSection);
     window.addEventListener("scroll", syncSection, { passive: true });
     window.addEventListener("resize", syncSection);
     return () => {
       observer.disconnect();
+      window.removeEventListener("hashchange", syncSection);
       window.removeEventListener("scroll", syncSection);
       window.removeEventListener("resize", syncSection);
     };

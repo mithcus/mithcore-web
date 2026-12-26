@@ -1,5 +1,7 @@
 import type { Localized } from "./types";
 
+type ProductImage = { src: Localized<string>; width: number; height: number };
+
 export interface Product {
   name: string;
   slug: string;
@@ -7,7 +9,7 @@ export interface Product {
   releaseStatus: Localized<string>;
   category: Localized<string>;
   shortDescription: Localized<string>;
-  visual: "arcveni" | { src: string; alt: Localized<string> };
+  visual: { desktop: ProductImage; mobile?: ProductImage; alt: Localized<string> };
   websiteUrl: string | null;
   detail: Localized<string>;
 }
@@ -15,14 +17,28 @@ export interface Product {
 export const products: Product[] = [{
   name: "Arcveni", slug: "arcveni", status: "coming-soon",
   releaseStatus: { en: "Coming soon", tr: "Yakında" },
-  category: { en: "ERP software", tr: "İş yönetimi / ERP" },
+  category: { en: "Windows app", tr: "Windows uygulaması" },
   shortDescription: {
-    en: "We’re building Arcveni so small businesses can track sales, manage stock and keep customer records in one place.",
-    tr: "Küçük işletmelerin satışlarını, stoklarını ve müşteri kayıtlarını tek bir yerden yönetebilmesi için Arcveni’yi geliştiriyoruz.",
+    en: "We’re building Arcveni so textile wholesalers can track sales, stock and customer balances even when they’re offline.",
+    tr: "Tekstil toptancılarının satış, stok ve cari hesaplarını internet bağlantısı olmadan da takip edebilmesi için Arcveni’yi geliştiriyoruz.",
   },
-  visual: "arcveni", websiteUrl: null,
+  visual: {
+    desktop: {
+      src: { en: "/products/arcveni-en.webp", tr: "/products/arcveni-tr.webp" },
+      width: 1200, height: 630,
+    },
+    mobile: {
+      src: { en: "/products/arcveni-mobile-en.webp", tr: "/products/arcveni-mobile-tr.webp" },
+      width: 780, height: 1000,
+    },
+    alt: {
+      en: "Scan the pack. Let Arcveni count the pieces. A bundle of baby bodysuits with a barcode label showing 12 pieces.",
+      tr: "Paketi okutun, adedi Arcveni hesaplasın. Barkod etiketinde 12 adet yazan bir bebek zıbını paketi.",
+    },
+  },
+  websiteUrl: null,
   detail: {
-    en: "The expanded preview shows how stock alerts and recent transactions could appear alongside cash flow. The figures are examples and the design may change before launch.",
-    tr: "Genişletilmiş önizlemede nakit akışının yanında stok uyarılarını ve son işlemleri görebilirsiniz. Veriler örnektir. Tasarım ve özellikler yayına kadar değişebilir.",
+    en: "Scan the barcode on a 12-piece pack once to add all 12 items to the sale. When you save the sale, Arcveni deducts 12 items from stock and adds any unpaid amount to the customer’s balance.",
+    tr: "12’li paketin barkodunu bir kez okuttuğunuzda Arcveni satışa 12 adet ekler. Satışı kaydettiğinizde stoktan 12 adet düşer ve ödenmeyen tutar müşterinin cari hesabına işlenir.",
   },
 }];
