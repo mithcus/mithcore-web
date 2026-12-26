@@ -10,7 +10,7 @@ export interface Product {
   category: Localized<string>;
   shortDescription: Localized<string>;
   visual: { desktop: ProductImage; mobile?: ProductImage; alt: Localized<string> };
-  websiteUrl: string | null;
+  website: Localized<{ href: string; label: string }> | null;
   detail: Localized<string>;
 }
 
@@ -36,7 +36,10 @@ export const products: Product[] = [{
       tr: "Paketi okutun, adedi Arcveni hesaplasın. Barkod etiketinde 12 adet yazan bir bebek zıbını paketi.",
     },
   },
-  websiteUrl: null,
+  website: {
+    tr: { href: "https://arcveni.com/", label: "Arcveni’yi inceleyin (yeni sekmede açılır)" },
+    en: { href: "https://arcveni.com/en/", label: "Explore Arcveni (opens in a new tab)" },
+  },
   detail: {
     en: "Scan the barcode on a 12-piece pack once to add all 12 items to the sale. When you save the sale, Arcveni deducts 12 items from stock and adds any unpaid amount to the customer’s balance.",
     tr: "12’li paketin barkodunu bir kez okuttuğunuzda Arcveni satışa 12 adet ekler. Satışı kaydettiğinizde stoktan 12 adet düşer ve ödenmeyen tutar müşterinin cari hesabına işlenir.",

@@ -128,7 +128,10 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
 .project-visual picture { display: block; }
 .project-visual img { display: block; width: 100%; border-radius: 8px; box-shadow: 0 10px 24px #030f0b42; }
 .reference-preview { background: linear-gradient(145deg, #2b3c38, #171f1d); }
-.reference-project:has(a:is(:hover, :focus-visible)) .reference-preview { border-color: #78a386; }
+.reference-project:has(a:is(:hover, :focus-visible)) .reference-preview,
+a.product-visual:is(:hover, :focus-visible) { border-color: #78a386; }
+a.product-visual { position: relative; }
+a.product-visual > svg { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: var(--color-surface-raised); color: var(--color-accent); }
 /* Keep the disclosure control in place when its text expands. */
 .product-card .project-copy { align-self: start; padding-top: max(0px, 45% - 8rem); }
 .product-heading { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; }
@@ -140,9 +143,9 @@ h2 { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.2; letter-spacing: 
 .product-details:not([open]) summary span:nth-child(2), .product-details[open] summary span:first-child { display: none; }
 .product-details p { margin-top: 8px; font-size: var(--text-small); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .reference-preview { transition: border-color .2s; }
-  .reference-preview picture { transition: transform .25s ease; }
-  .reference-project:has(a:hover) picture { transform: translateY(-4px); }
+  .reference-preview, a.product-visual { transition: border-color .2s; }
+  .reference-preview picture, a.product-visual picture { transition: transform .25s ease; }
+  .reference-project:has(a:hover) picture, a.product-visual:hover picture { transform: translateY(-4px); }
 }
 
 /* Expertise and process */

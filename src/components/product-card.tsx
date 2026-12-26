@@ -5,6 +5,11 @@ import { Arrow } from "./icons";
 
 export function ProductCard({ product, locale, content: c }: { product: Product; locale: Locale; content: Dictionary["products"] }) {
   const { desktop, mobile, alt } = product.visual;
+  const website = product.website?.[locale];
+  const preview = <picture>
+    {mobile && <source media="(max-width: 540px)" srcSet={mobile.src[locale]} width={mobile.width} height={mobile.height} />}
+    <Image src={desktop.src[locale]} alt={alt[locale]} width={desktop.width} height={desktop.height} />
+  </picture>;
   return <article className="project product-card" id={product.slug}>
     <div className="project-copy">
       <div className="project-meta">
@@ -22,13 +27,15 @@ export function ProductCard({ product, locale, content: c }: { product: Product;
         </summary>
         <p>{product.detail[locale]}</p>
       </details>
-      {product.websiteUrl && <a href={product.websiteUrl} className="text-link">{product.name}<Arrow diagonal /></a>}
     </div>
-    <div className="project-visual product-visual">
-      <picture>
-        {mobile && <source media="(max-width: 540px)" srcSet={mobile.src[locale]} width={mobile.width} height={mobile.height} />}
-        <Image src={desktop.src[locale]} alt={alt[locale]} width={desktop.width} height={desktop.height} />
-      </picture>
-    </div>
+    {website ? (
+      <a className="project-visual product-visual" href={website.href}
+        aria-label={website.label} target="_blank" rel="noopener noreferrer">
+        {preview}
+        <Arrow diagonal />
+      </a>
+    ) : (
+      <div className="project-visual product-visual">{preview}</div>
+    )}
   </article>;
 }
