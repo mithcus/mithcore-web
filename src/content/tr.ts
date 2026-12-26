@@ -12,6 +12,7 @@ export const tr: Dictionary = {
   products: {
     label: "Ürünlerimiz", ownProduct: "MITHCORE ürünü",
     detail: "Nasıl çalışır?", collapse: "Ayrıntıları gizle",
+    examples: "Örnek ekranlar", enlarge: "Görseli yeni sekmede büyüt",
   },
   reference: {
     category: "B2B e-ticaret",

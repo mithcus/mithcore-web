@@ -16,6 +16,7 @@ export const en: Dictionary = {
   products: {
     label: "Our products", ownProduct: "MITHCORE product",
     detail: "How it works", collapse: "Hide details",
+    examples: "Sample screens", enlarge: "Open full-size image in a new tab",
   },
   reference: {
     category: "B2B e-commerce",

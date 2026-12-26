@@ -1,6 +1,6 @@
 # MITHCORE
 
-Bilingual company and product website built with Next.js App Router, TypeScript, Tailwind CSS 4, and React Server Components. The complete site exports to static HTML. Client components handle navigation, language switching and the copy email button. The mobile menu uses a native modal dialog for keyboard focus containment, Escape dismissal, and background isolation. Arcveni’s native disclosure explains how a pack sale affects stock and the customer’s balance. The header follows the visible section when visitors scroll or switch languages and preserves the legacy `#work` link to Expertise.
+Bilingual company and product website built with Next.js App Router, TypeScript, Tailwind CSS 4, and React Server Components. The complete site exports to static HTML. Client components handle navigation, language switching and the copy email button. The mobile menu uses a native modal dialog for keyboard focus containment, Escape dismissal, and background isolation. Arcveni uses native radio controls to switch between wholesale and retail examples. The disclosure explains how sales affect stock, payments and customer balances. The header follows the visible section when visitors scroll or switch languages and preserves the legacy `#work` link to Expertise.
 
 ## Run
 
@@ -18,7 +18,7 @@ The local preview is at `http://127.0.0.1:3000`. `npm run build` exports the pro
 ## Content and configuration
 
 - `src/content/en.ts` and `src/content/tr.ts`: all page copy, navigation, accessibility labels and privacy text. Both implement the same typed dictionary.
-- `src/content/products.ts`: owned products. Arcveni is marked coming soon. Each product has localized copy, a desktop image and an optional portrait image for small screens.
+- `src/content/products.ts`: owned products. Arcveni is marked coming soon. Each product has localized copy and an ordered list of example screens. The first example appears by default. The image opens the localized product site and the expand link opens the full WebP in a new tab.
 - `#references` features Deniz Bebe separately from owned products. The WebP previews in `public/references/` show the live [Turkish](https://www.denizbebe.com/tr) and [English](https://www.denizbebe.com/en) homepages. Capture desktop at 1280 × 838 and mobile at 390 × 768 with a 1.5 device scale factor (585 × 1152 pixels). Wait for fonts and imagery to load and the cookie notice to close. The browser picks the mobile view up to 540 CSS pixels wide. Each version links to its matching language.
 - `src/lib/site-config.ts`: company name, site origin, and contact/social configuration. The default origin is the approved production URL, `https://mithcore.com`.
 - `src/app/globals.css`: shared colors, typography, spacing, surfaces, and responsive composition.
@@ -43,7 +43,7 @@ Organization JSON-LD includes only supplied company facts and configured public 
 
 ## Visual system
 
-Graphite `#101313`, mint `#b6f2ca`, paper `#eaf0e9`; self-hosted Inter variable font with Latin and Latin Extended character sets. The original hero sculpture is preserved with 640, 960, and 1254 pixel WebP sources. The uppercase wordmark uses original SVG geometry, with its simple geometric M used for browser and app icons. The About schematic combines three architectural frames around a mint shared core, with EN/TR labels. The Arcveni card uses the product’s own localized artwork in a dark MITHCORE frame. See [brand assets](docs/brand-assets.md) for image sources. One focus section describes consumer products, B2B SaaS, and mobile apps. No stock photography, customer claims, testimonials, or invented integrations are used.
+Graphite `#101313`, mint `#b6f2ca`, paper `#eaf0e9`; self-hosted Inter variable font with Latin and Latin Extended character sets. The original hero sculpture is preserved with 640, 960, and 1254 pixel WebP sources. The uppercase wordmark uses original SVG geometry, with its simple geometric M used for browser and app icons. The About schematic combines three architectural frames around a mint shared core, with EN/TR labels. The Arcveni card presents localized dashboard mockups in a dark MITHCORE frame. See [brand assets](docs/brand-assets.md) for image sources. One focus section describes consumer products, B2B SaaS, and mobile apps. No stock photography, customer claims, testimonials, or invented integrations are used.
 
 Asset provenance and generation briefs are documented in `docs/brand-assets.md`. Font license: `public/fonts/OFL.txt`.
 

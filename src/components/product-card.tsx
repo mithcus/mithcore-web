@@ -1,15 +1,11 @@
 import Image from "next/image";
+import { Fragment } from "react";
 import type { Product } from "@/content/products";
 import type { Dictionary, Locale } from "@/content/types";
 import { Arrow } from "./icons";
 
 export function ProductCard({ product, locale, content: c }: { product: Product; locale: Locale; content: Dictionary["products"] }) {
-  const { desktop, mobile, alt } = product.visual;
   const website = product.website?.[locale];
-  const preview = <picture>
-    {mobile && <source media="(max-width: 540px)" srcSet={mobile.src[locale]} width={mobile.width} height={mobile.height} />}
-    <Image src={desktop.src[locale]} alt={alt[locale]} width={desktop.width} height={desktop.height} />
-  </picture>;
   return <article className="project product-card" id={product.slug}>
     <div className="project-copy">
       <div className="project-meta">
@@ -28,14 +24,38 @@ export function ProductCard({ product, locale, content: c }: { product: Product;
         <p>{product.detail[locale]}</p>
       </details>
     </div>
-    {website ? (
-      <a className="project-visual product-visual" href={website.href}
-        aria-label={website.label} target="_blank" rel="noopener noreferrer">
-        {preview}
-        <Arrow diagonal />
-      </a>
-    ) : (
-      <div className="project-visual product-visual">{preview}</div>
-    )}
+    <fieldset className="project-visual product-gallery">
+      <legend className="sr-only">{product.name} · {c.examples}</legend>
+      {product.examples.map((example, index) => {
+        const src = example.src[locale];
+        const caption = example.caption[locale];
+        const id = `${product.slug}-example-${index}`;
+        const preview = <>
+          <Image src={src} alt={example.alt[locale]} width={1586} height={992} />
+          <span className="product-caption">
+            {caption}
+            {website && <span>{new URL(website.href).hostname} <Arrow diagonal /></span>}
+          </span>
+        </>;
+        return <Fragment key={src}>
+          <label className="product-option">
+            <input className="sr-only" type="radio" name={`${product.slug}-example`}
+              value={index} defaultChecked={index === 0} aria-controls={id} />
+            {example.label[locale]}
+          </label>
+          <div className="product-example" id={id}>
+            <a className="product-expand" href={src} title={c.enlarge} aria-label={`${c.enlarge} · ${caption}`}
+              target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+              </svg>
+            </a>
+            {website ? <a className="product-visual" href={website.href} aria-label={`${website.label} · ${caption}`}
+              target="_blank" rel="noopener noreferrer">{preview}</a> : preview}
+          </div>
+        </Fragment>;
+      })}
+    </fieldset>
   </article>;
 }

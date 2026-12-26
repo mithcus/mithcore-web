@@ -26,6 +26,8 @@ Run `node scripts/render-brand-assets.mjs` to rebuild these cards and icon expor
 
 ## Product preview and typography
 
-Arcveni uses artwork from the `arcveni-web` project at `63def86`. The English and Turkish desktop images in `public/products/` are WebP exports of `public/share-en.png` and `public/share-tr.png` at 1200 × 630. The portrait images use the same project’s mobile hero, including its logo, status, headline, bundle and barcode. Capture each language at 390 × 500 CSS pixels with a device scale factor of 2 and hide the navigation, platform line, intro, buttons and subsequent sections. Encode all four images with WebP quality 92 and smart subsampling. A picture source selects the 780 × 1000 portrait at widths up to 540 CSS pixels.
+The Arcveni dashboard examples in `public/products/` are localized ImageGen mockups based on the daily overview in the Arcveni website hero (`arcveni-web` at `e532550`). All figures are illustrative. The first example shows wholesale tableware. The second shows a children’s clothing retailer with a floral dress, a striped T-shirt and denim overalls in the low-stock list.
+
+Use `arcveni-wholesale-{tr,en}.webp` and `arcveni-retail-{tr,en}.webp`. Keep the complete dashboard visible across screen sizes. Encode with WebP quality 93 and smart subsampling. Check that each summary and its chart label use the same sales total, with the thousands separator for that language.
 
 The site uses self-hosted Inter, licensed under the SIL Open Font License included in `public/fonts/OFL.txt`. Brand-card body copy uses the bundled Next.js image renderer font; the wordmark itself is always the same original vector.

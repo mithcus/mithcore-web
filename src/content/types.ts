@@ -5,7 +5,7 @@ export interface Dictionary {
   meta: { title: string; description: string; socialAlt: string };
   nav: { products: string; references: string; expertise: string; process: string; about: string; contact: string; openMenu: string; closeMenu: string; label: string; footerLabel: string; languageNames: Record<Locale, string>; language: string; home: string; skip: string };
   hero: { eyebrow: string; lineOne: string; lineTwo: string; description: string; primary: string; secondary: string };
-  products: { label: string; ownProduct: string; detail: string; collapse: string };
+  products: { label: string; ownProduct: string; detail: string; collapse: string; examples: string; enlarge: string };
   reference: { category: string; description: string; previewAlt: string; newTab: string };
   expertise: { label: string; title: string; areas: { icon: "web" | "business" | "mobile"; title: string; description: string }[]; capabilitiesLabel: string; capabilities: string[] };
   process: { label: string; title: string; steps: { title: string; description: string }[] };
