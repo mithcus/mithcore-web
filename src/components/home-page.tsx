@@ -6,7 +6,6 @@ import { Header } from "./header";
 import { Footer } from "./footer";
 import { Hero } from "./hero";
 import { ProductCard } from "./product-card";
-import { SectionHeading } from "./section-heading";
 import { ReferencesSection, FocusSection, ProcessSection, AboutSection, ContactSection } from "./company-sections";
 
 export function HomePage({ locale }: { locale: Locale }) {
@@ -22,11 +21,11 @@ export function HomePage({ locale }: { locale: Locale }) {
     <Header locale={locale} content={c.nav} />
     <main id="main" tabIndex={-1}>
       <Hero content={c.hero} />
+      <ReferencesSection locale={locale} label={c.nav.references} content={c.reference} />
       <section className="section products-section shell" id="products" aria-labelledby="products-title">
-        <SectionHeading id="products-title" label={c.products.label} title={c.products.title} description={c.products.description} />
+        <h2 className="sr-only" id="products-title">{c.products.label}</h2>
         <div className="products-list">{products.map(product => <ProductCard key={product.slug} product={product} locale={locale} content={c} />)}</div>
       </section>
-      <ReferencesSection locale={locale} label={c.nav.references} content={c.reference} />
       <FocusSection content={c.expertise} />
       <ProcessSection content={c.process} />
       <AboutSection content={c.about} />

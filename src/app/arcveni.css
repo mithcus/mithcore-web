@@ -96,3 +96,13 @@
 @media (max-width: 359px) {
   .chart-labels, .bar-column > span { font-size: 12px; }
 }
+
+/* Keep the overview visible and reveal the remaining sample data with the product details. */
+.product-card:not(:has(.product-details[open])) :is(.app-table, .app-inventory, .app-topline, .sample-label, .app-settings) { display: none; }
+@media (min-width: 801px) and (max-width: 1200px) {
+  .app-sidebar { display: none; }
+  .app-main { padding-inline: 14px; }
+}
+@media (min-width: 801px) and (max-width: 920px) {
+  .app-metric strong { font-size: 18px; }
+}

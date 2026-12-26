@@ -1,6 +1,6 @@
 # MITHCORE
 
-Bilingual company and product website built with Next.js App Router, TypeScript, Tailwind CSS 4, and React Server Components. The complete site exports to static HTML. Only the navigation and language controls require client JavaScript. The mobile menu uses a native modal dialog for keyboard focus containment, Escape dismissal, and background isolation. Product details use a native disclosure. Language links preserve the section hash, including the legacy `#work` alias for the consolidated focus section.
+Bilingual company and product website built with Next.js App Router, TypeScript, Tailwind CSS 4, and React Server Components. The complete site exports to static HTML. Client components handle navigation, language switching and the copy email button. The mobile menu uses a native modal dialog for keyboard focus containment, Escape dismissal, and background isolation. Arcveni's native disclosure expands the product description and the example dashboard together. The header follows the visible section when visitors scroll or switch languages and preserves the legacy `#work` link to Expertise.
 
 ## Run
 
@@ -19,10 +19,10 @@ The local preview is at `http://127.0.0.1:3000`. `npm run build` exports the pro
 
 - `src/content/en.ts` and `src/content/tr.ts`: all page copy, navigation, accessibility labels, preview UI, and privacy text. Both implement the same typed dictionary.
 - `src/content/products.ts`: owned products. Arcveni is marked coming soon; its preview uses illustrative data. Add another record with a visual and localized copy to add a product.
-- `#references` features Deniz Bebe separately from owned products. The Turkish and English previews in `public/references/` are 1280 × 800 WebP screenshots of [denizbebe.com/tr](https://www.denizbebe.com/tr) and [denizbebe.com/en](https://www.denizbebe.com/en). Each links to the corresponding live page.
+- `#references` features Deniz Bebe separately from owned products. The WebP previews in `public/references/` show the live [Turkish](https://www.denizbebe.com/tr) and [English](https://www.denizbebe.com/en) homepages. Capture desktop at 1280 × 838 and mobile at 390 × 768 with a 1.5 device scale factor (585 × 1152 pixels). Wait for fonts and imagery to load and the cookie notice to close. The browser picks the mobile view up to 540 CSS pixels wide. Each version links to its matching language.
 - `src/lib/site-config.ts`: company name, site origin, and contact/social configuration. The default origin is the approved production URL, `https://mithcore.com`.
 - `src/app/globals.css`: shared colors, typography, spacing, surfaces, and responsive composition. `src/app/arcveni.css` isolates the product preview.
-- `src/components/brand.tsx`, `language-switch.tsx`, and `section-heading.tsx`: shared interface primitives. The home page composes dedicated hero, product, focus, process, about, and contact sections.
+- `src/components/brand.tsx`, `language-switch.tsx`, and `section-heading.tsx` provide shared interface elements. The homepage opens with the hero, followed by selected work, products, expertise, process, about and contact.
 
 For local overrides, copy `.env.example` to `.env.local`. Configure these public values in the production build environment:
 

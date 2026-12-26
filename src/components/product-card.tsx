@@ -5,12 +5,30 @@ import { Arrow } from "./icons";
 import { ArcveniPreview } from "./arcveni-preview";
 
 export function ProductCard({ product, locale, content }: { product: Product; locale: Locale; content: Dictionary }) {
-  return <article className="product-card" id={product.slug}>
-    <div className="product-copy">
-      <div className="product-top"><span className="eyebrow">{content.products.ownProduct}</span><span className="status-badge">{product.releaseStatus[locale]}</span></div>
-      <div><h3 className="product-name">{product.name}</h3><p className="product-tagline">{product.tagline[locale]}</p><p className="product-description">{product.shortDescription[locale]}</p></div>
-      <div className="product-bottom"><span className="product-category">{product.category[locale]}</span><details className="product-details"><summary>{content.products.detail}<Arrow /></summary><p>{product.detail[locale]}</p></details>{product.websiteUrl && <a href={product.websiteUrl} className="text-link">{product.name}<Arrow diagonal/></a>}</div>
+  const c = content.products;
+  return <article className="project product-card" id={product.slug}>
+    <div className="project-copy">
+      <div className="project-meta">
+        <span>{c.ownProduct}</span>
+        <span>{product.category[locale]}</span>
+      </div>
+      <div className="product-heading">
+        <h3>{product.name}</h3>
+        {product.status === "coming-soon" && <span className="status-badge">{product.releaseStatus[locale]}</span>}
+      </div>
+      <p>{product.shortDescription[locale]}</p>
+      <details className="product-details">
+        <summary className="text-link">
+          <span>{c.detail}</span><span>{c.collapse}</span><Arrow />
+        </summary>
+        <p>{product.detail[locale]}</p>
+      </details>
+      {product.websiteUrl && <a href={product.websiteUrl} className="text-link">{product.name}<Arrow diagonal /></a>}
     </div>
-    <figure className="product-visual"><div className="product-viewport">{product.visual === "arcveni" ? <ArcveniPreview locale={locale} content={content.mockup}/> : <Image src={product.visual.src} alt={product.visual.alt[locale]} width={800} height={600} loading="lazy"/>}</div><figcaption className="mockup-caption">{content.products.concept}</figcaption></figure>
+    <figure className="project-visual product-visual">
+      {product.visual === "arcveni" ? <ArcveniPreview locale={locale} content={content.mockup} />
+        : <Image src={product.visual.src} alt={product.visual.alt[locale]} width={800} height={600} />}
+      <figcaption className="mockup-caption">{c.concept}</figcaption>
+    </figure>
   </article>;
 }

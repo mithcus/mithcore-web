@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary, Locale } from "@/content/types";
-import { homePath, navigationIds } from "@/content";
+import { allNavigationIds, homePath, navigationIds } from "@/content";
 import { Arrow } from "./icons";
 import { Brand } from "./brand";
 import { LanguageSwitch } from "./language-switch";
@@ -11,8 +11,30 @@ export function Header({ locale, content, privacy = false }: {
   locale: Locale; content: Dictionary["nav"]; privacy?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState<string>();
   const menuRef = useRef<HTMLDialogElement>(null);
   const base = homePath(locale);
+
+  useEffect(() => {
+    if (privacy) return;
+    const sections = allNavigationIds.map(id => document.getElementById(id)).reverse();
+    // Track section starts, including when the product disclosure changes the layout.
+    function syncSection() {
+      const marker = Math.max(120, Math.min(window.innerHeight * 0.35, 280));
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const section = sections.find(el => el && el.getBoundingClientRect().top <= marker);
+      setCurrent(atEnd ? "contact" : section?.id ?? "");
+    }
+    const observer = new ResizeObserver(syncSection);
+    observer.observe(document.body);
+    window.addEventListener("scroll", syncSection, { passive: true });
+    window.addEventListener("resize", syncSection);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", syncSection);
+      window.removeEventListener("resize", syncSection);
+    };
+  }, [privacy]);
 
   // Native dialog handles focus containment, inert background, Escape, and focus return.
   useEffect(() => {
@@ -39,11 +61,11 @@ export function Header({ locale, content, privacy = false }: {
       <div className="shell header-inner">
         <Brand locale={locale} label={content.home} />
         <nav className="desktop-nav" aria-label={content.label}>
-          {navigationIds.map(id => <a key={id} href={`${base}#${id}`}>{content[id]}</a>)}
+          {navigationIds.map(id => <a key={id} href={`${base}#${id}`} aria-current={current === id ? "location" : undefined}>{content[id]}</a>)}
         </nav>
         <div className="header-actions">
-          <LanguageSwitch locale={locale} content={content} privacy={privacy} />
-          <a className="button nav-contact" href={`${base}#contact`}>{content.contact}<Arrow diagonal /></a>
+          <LanguageSwitch locale={locale} content={content} privacy={privacy} section={current} />
+          <a className="button nav-contact" href={`${base}#contact`} aria-current={current === "contact" ? "location" : undefined}>{content.contact}<Arrow diagonal /></a>
           <button className="menu-toggle" aria-label={content.openMenu}
             aria-expanded={open} aria-controls="mobile-menu" onClick={openMenu}>
             <span /><span />
@@ -58,13 +80,13 @@ export function Header({ locale, content, privacy = false }: {
             onClick={() => menuRef.current?.close()}><span /><span /></button>
         </div>
         <nav className="mobile-menu-links" aria-label={content.label}>
-          {[...navigationIds, "contact" as const].map(id => (
-            <a key={id} href={`${base}#${id}`} onClick={() => menuRef.current?.close()}>
+          {allNavigationIds.map(id => (
+            <a key={id} href={`${base}#${id}`} aria-current={current === id ? "location" : undefined} onClick={() => menuRef.current?.close()}>
               {content[id]}<Arrow diagonal />
             </a>
           ))}
         </nav>
-        <LanguageSwitch locale={locale} content={content} privacy={privacy} />
+        <LanguageSwitch locale={locale} content={content} privacy={privacy} section={current} />
       </dialog>
     </header>
   </>;
